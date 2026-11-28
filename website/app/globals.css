@@ -399,15 +399,15 @@ html.light .logo-invert {
 
 /* -- View transitions ---------------------------------------------- */
 
-/* Route navigations: the old page fades out quickly and the new one fades
-   in over half a second, with no movement (2026-11-28). Classes are assigned by the <ViewTransition>
+/* Route navigations: the old page fades out quickly and the new one clears
+   out of fog over three quarters of a second, with no movement (2026-11-28). Classes are assigned by the <ViewTransition>
    wrapper in the root layout. */
 ::view-transition-old(.page-exit) {
   animation: 160ms ease-in both vt-fade reverse;
 }
 
 ::view-transition-new(.page-enter) {
-  animation: 500ms ease-out both vt-fade;
+  animation: 750ms ease-out both vt-fog;
 }
 
 /*
@@ -424,7 +424,7 @@ html.light .logo-invert {
 }
 
 ::view-transition-new(.nav-forward) {
-  animation: 500ms ease-out both vt-fade;
+  animation: 750ms ease-out both vt-fog;
 }
 
 ::view-transition-old(.nav-back) {
@@ -432,7 +432,7 @@ html.light .logo-invert {
 }
 
 ::view-transition-new(.nav-back) {
-  animation: 500ms ease-out both vt-fade;
+  animation: 750ms ease-out both vt-fog;
 }
 
 @keyframes vt-slide {
@@ -468,6 +468,18 @@ html.light .logo-invert {
   }
   to {
     opacity: 1;
+  }
+}
+
+/* The new page clears out of fog: transparent and blurred to sharp. */
+@keyframes vt-fog {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
   }
 }
 

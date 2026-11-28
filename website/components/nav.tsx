@@ -115,7 +115,7 @@ export function Nav() {
     <motion.header
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
+      transition={{ duration: 0.75, ease: "easeOut" }}
       // Named so the directional slide leaves it alone: the header is the
       // fixed point that tells you the page moved, not the viewport.
       style={{ viewTransitionName: "site-header" }}

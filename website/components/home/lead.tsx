@@ -5,9 +5,10 @@ import { HoverBorderGradient } from "@/components/ui/hover-border-gradient";
 import { BOOKING_URL } from "@/lib/booking";
 
 const rise = (delay: number) => ({
-  initial: { opacity: 0 },
-  animate: { opacity: 1 },
-  transition: { duration: 0.5, ease: "easeOut" as const, delay },
+  // Out of fog: transparent and blurred, clearing over 0.75s (same as Reveal).
+  initial: { opacity: 0, filter: "blur(10px)" },
+  animate: { opacity: 1, filter: "blur(0px)" },
+  transition: { duration: 0.75, ease: "easeOut" as const, delay },
 });
 
 /**

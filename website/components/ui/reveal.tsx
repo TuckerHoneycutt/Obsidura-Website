@@ -4,11 +4,13 @@ import { motion, type Variants } from "motion/react";
 import { cn } from "@/lib/utils";
 
 const variants: Variants = {
-  // A plain half-second fade, no movement (owner, 2026-11-28).
-  hidden: { opacity: 0 },
+  // Fading in from fog: transparent and blurred, clearing over three quarters of a second, no movement
+  // (owner, 2026-11-28).
+  hidden: { opacity: 0, filter: "blur(10px)" },
   visible: (delay: number = 0) => ({
     opacity: 1,
-    transition: { duration: 0.5, ease: "easeOut", delay },
+    filter: "blur(0px)",
+    transition: { duration: 0.75, ease: "easeOut", delay },
   }),
 };
 
