@@ -8,7 +8,7 @@ import {
   type AuthFormState,
 } from "@/lib/auth/actions";
 import { TurnstileWidget } from "@/components/turnstile-widget";
-import { AuthCard, authLinkClass } from "./auth-card";
+import { AuthCard, cardLinkClass } from "./auth-card";
 import { CodeField } from "./code-field";
 import { Field } from "./field";
 import { FormMessage, SubmitButton } from "./form-parts";
@@ -18,7 +18,7 @@ import { useTurnstileToken } from "./use-turnstile-token";
 const backToLogin = (
   <>
     Remembered it?{" "}
-    <Link href="/login" className={authLinkClass}>
+    <Link href="/login" className={cardLinkClass}>
       Log in
     </Link>
   </>
@@ -52,7 +52,7 @@ export function ResetForm() {
       <form
         action={request.formAction}
         onSubmit={request.onSubmit}
-        className="flex flex-col gap-6"
+        className="flex flex-col gap-5"
       >
         {topError ? <FormMessage tone="error">{topError}</FormMessage> : null}
         <Field
@@ -106,14 +106,14 @@ function NewPasswordStep({
           <button
             type="button"
             onClick={onBack}
-            className="link-sweep cursor-pointer text-ink transition-colors hover:text-ink-soft"
+            className="cursor-pointer text-ink underline-offset-4 hover:underline"
           >
             Start over
           </button>
         </>
       }
     >
-      <form action={formAction} onSubmit={onSubmit} className="flex flex-col gap-6">
+      <form action={formAction} onSubmit={onSubmit} className="flex flex-col gap-5">
         <input type="hidden" name="email" value={email} />
         {topError ? (
           <FormMessage tone="error">{topError}</FormMessage>

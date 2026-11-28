@@ -18,7 +18,8 @@ export function SubmitButton({
     <StatefulButton
       type="submit"
       pending={pending}
-      className="kicker w-full bg-accent px-6 py-3.5 !text-paper transition-colors hover:bg-ink-soft disabled:cursor-wait disabled:opacity-60"
+      // The pricing card's button: full width, plain case.
+      className="w-full cursor-pointer rounded-md bg-accent px-6 py-2.5 text-[14px] font-semibold text-paper transition-colors hover:bg-ink-soft disabled:cursor-wait disabled:opacity-60"
     >
       {pending ? pendingLabel : children}
     </StatefulButton>
@@ -42,10 +43,10 @@ export function FormMessage({
     <p
       role={tone === "error" ? "alert" : "status"}
       className={cn(
-        "border-l px-3.5 py-1 font-mono text-[12px] leading-relaxed",
+        "rounded-md px-3.5 py-2.5 text-[13px] leading-relaxed",
         tone === "error"
-          ? "border-accent text-ink"
-          : "border-rule text-ink-mute",
+          ? "bg-gilt-glow text-ink shadow-[inset_0_0_0_1px_var(--gilt)]"
+          : "bg-paper text-ink-soft",
         className
       )}
     >

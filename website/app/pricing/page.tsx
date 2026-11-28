@@ -9,7 +9,7 @@ import { LogoMark } from "@/components/logo-mark";
 import { FeatureCarousel, type Feature } from "@/components/pricing/feature-carousel";
 import { getSessionUser } from "@/lib/auth/session";
 import { startCheckoutAction } from "@/lib/billing/actions";
-import { getPlan } from "@/lib/billing/service";
+import { loadDisplayPrice, type DisplayPrice } from "@/lib/billing/display-price";
 import { usagePriceId } from "@/lib/stripe";
 import { BOOKING_URL } from "@/lib/booking";
 import { cn } from "@/lib/utils";
@@ -87,28 +87,6 @@ function included(usage: boolean): Feature[] {
       detail: "Make it look the way you want and do what you need, with your own data or outside services.",
     },
   ];
-}
-
-type DisplayPrice = { price: string; interval: string };
-
-// The page must render even if Stripe is unreachable or misconfigured, so
-// any failure falls back to the list price.
-const FALLBACK_PRICE: DisplayPrice = { price: "$50", interval: "month" };
-
-async function loadPrice(): Promise<DisplayPrice> {
-  try {
-    const plan = await getPlan();
-    const amount = plan.amount / 100;
-    const price = new Intl.NumberFormat("en-US", {
-      style: "currency",
-      currency: plan.currency.toUpperCase(),
-      minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
-    }).format(amount);
-    return { price, interval: plan.interval };
-  } catch (error) {
-    console.error("Pricing: could not load the plan from Stripe", error);
-    return FALLBACK_PRICE;
-  }
 }
 
 // A failed DB lookup shouldn't take the public page down either: treat it as signed out.
@@ -207,7 +185,7 @@ export default async function PricingPage({
 }) {
   const [{ checkout }, plan, isSignedIn] = await Promise.all([
     searchParams,
-    loadPrice(),
+    loadDisplayPrice(),
     signedIn(),
   ]);
 

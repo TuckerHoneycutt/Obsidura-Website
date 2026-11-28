@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { logInAction, type AuthFormState } from "@/lib/auth/actions";
-import { AuthCard, authLinkClass } from "./auth-card";
+import { AuthCard, cardLinkClass } from "./auth-card";
 import { CodeStep } from "./code-step";
 import { Field } from "./field";
 import { FormMessage, SubmitButton } from "./form-parts";
@@ -34,7 +34,7 @@ export function LoginForm({ next }: { next: string }) {
       footer={
         <>
           New to Obsidura?{" "}
-          <Link href={withNext("/signup", next)} className={authLinkClass}>
+          <Link href={withNext("/signup", next)} className={cardLinkClass}>
             Create an account
           </Link>
         </>
@@ -43,7 +43,7 @@ export function LoginForm({ next }: { next: string }) {
       <form
         action={formAction}
         onSubmit={onSubmit}
-        className="flex flex-col gap-6"
+        className="flex flex-col gap-5"
       >
         <input type="hidden" name="next" value={next} />
         {state.error ? <FormMessage tone="error">{state.error}</FormMessage> : null}
@@ -65,7 +65,7 @@ export function LoginForm({ next }: { next: string }) {
           aside={
             <Link
               href="/reset-password"
-              className="font-mono text-[11px] text-ink-mute transition-colors hover:text-ink"
+              className="text-[13px] text-ink-mute transition-colors hover:text-ink"
             >
               Forgot password?
             </Link>

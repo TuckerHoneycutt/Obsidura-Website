@@ -2,9 +2,9 @@ import "server-only";
 
 import { headers } from "next/headers";
 
-// The portal page a form was sent from (`/account`, or a dev alternative like `/account_2`), so actions bring the
+// The portal page a form was sent from (`/account`, with its query, e.g. a dev `?preview=`), so actions bring the
 // customer back to the view they were on. Only same-origin portal paths are trusted; anything else falls back.
-const PORTAL_PATH = /^\/account(_\d+)?$/;
+const PORTAL_PATH = /^\/account$/;
 
 /**
  * Where to send the customer after an action, with `notice` set (and other query values kept).

@@ -1,14 +1,13 @@
 "use client";
 
 import { useId, type InputHTMLAttributes, type ReactNode } from "react";
-import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
-// Same dress as the contact form's fields.
+// Plain sans and rounded, like the pricing card the auth screens are set to match.
 export const fieldClass =
-  "w-full border border-rule bg-paper px-3.5 py-3 font-mono text-sm text-ink transition-colors placeholder:text-ink-faint focus:border-accent-deep";
+  "block w-full rounded-md border border-rule bg-paper px-3 py-2.5 text-[14px] text-ink outline-none transition-colors placeholder:text-ink-faint focus:border-ink";
 
-export const labelClass = "kicker block !text-[10px]";
+export const labelClass = "block text-[13px] font-medium text-ink";
 
 /**
  * Label, input, optional hint and error, wired together for assistive tech:
@@ -40,29 +39,29 @@ export function Field({
 
   return (
     <div>
-      <div className="mb-2 flex items-baseline justify-between gap-4">
+      <div className="mb-1.5 flex items-baseline justify-between gap-4">
         <label htmlFor={id} className={labelClass}>
           {label}
         </label>
         {aside}
       </div>
-      <Input
+      <input
         id={id}
         name={name}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}
-        className={cn(fieldClass, error && "border-accent", className)}
+        className={cn(fieldClass, error && "border-gilt", className)}
         {...input}
       />
       {error ? (
-        <p id={errorId} className="mt-2 font-mono text-[12px] text-ink">
+        <p id={errorId} className="mt-1.5 text-[13px] text-ink">
           {error}
         </p>
       ) : null}
       {hint ? (
         <p
           id={hintId}
-          className="mt-2 font-mono text-[11.5px] leading-relaxed text-ink-faint"
+          className="mt-1.5 text-[13px] leading-relaxed text-ink-mute"
         >
           {hint}
         </p>

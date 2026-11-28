@@ -45,7 +45,7 @@ export function CodeStep({
           <button
             type="button"
             onClick={onBack}
-            className="link-sweep cursor-pointer text-ink transition-colors hover:text-ink-soft"
+            className="cursor-pointer text-ink underline-offset-4 hover:underline"
           >
             Go back
           </button>
@@ -58,7 +58,7 @@ export function CodeStep({
           setLatest("verify");
           verify.onSubmit(e);
         }}
-        className="flex flex-col gap-6"
+        className="flex flex-col gap-5"
       >
         <input type="hidden" name="email" value={email} />
         <input type="hidden" name="next" value={next} />
@@ -81,12 +81,12 @@ export function CodeStep({
       >
         <input type="hidden" name="email" value={email} />
         <input type="hidden" name="next" value={next} />
-        <p className="font-mono text-[12px] text-ink-mute">
+        <p className="text-[13px] text-ink-mute">
           No code?{" "}
           <button
             type="submit"
             disabled={resend.pending}
-            className="link-sweep cursor-pointer text-ink transition-colors hover:text-ink-soft disabled:cursor-wait disabled:opacity-60"
+            className="cursor-pointer text-ink underline-offset-4 hover:underline disabled:cursor-wait disabled:opacity-60"
           >
             {resend.pending ? "Sending..." : "Resend code"}
           </button>

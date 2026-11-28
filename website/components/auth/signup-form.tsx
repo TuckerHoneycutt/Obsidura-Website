@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { signUpAction, type AuthFormState } from "@/lib/auth/actions";
 import { TurnstileWidget } from "@/components/turnstile-widget";
-import { AuthCard, authLinkClass } from "./auth-card";
+import { AuthCard, cardLinkClass } from "./auth-card";
 import { CodeStep } from "./code-step";
 import { Field } from "./field";
 import { FormMessage, SubmitButton } from "./form-parts";
@@ -14,7 +14,7 @@ import { useTurnstileToken } from "./use-turnstile-token";
 
 const FIELDS = ["name", "company", "email", "password"];
 
-export function SignupForm({ next }: { next: string }) {
+export function SignupForm({ next, aside }: { next: string; aside?: ReactNode }) {
   const turnstile = useTurnstileToken();
   // What was last sent, so going back from the code step refills the form.
   const [values, setValues] = useState<Record<string, string>>({});
@@ -50,19 +50,22 @@ export function SignupForm({ next }: { next: string }) {
       kicker="Customer portal"
       title="Create your account"
       description={<p>Manage your Obsidura deployments and billing in one place.</p>}
+      aside={aside}
       footer={
-        <>
-          Already have an account?{" "}
-          <Link href={withNext("/login", next)} className={authLinkClass}>
-            Log in
-          </Link>
-        </>
+        aside ? undefined : (
+          <>
+            Already have an account?{" "}
+            <Link href={withNext("/login", next)} className={cardLinkClass}>
+              Log in
+            </Link>
+          </>
+        )
       }
     >
       <form
         action={formAction}
         onSubmit={onSubmit}
-        className="flex flex-col gap-6"
+        className="flex flex-col gap-5"
       >
         <input type="hidden" name="next" value={next} />
         {topError ? <FormMessage tone="error">{topError}</FormMessage> : null}
