@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { LogoMark } from "@/components/logo-mark";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { logOutAction } from "@/lib/auth/actions";
 import { BOOKING_URL } from "@/lib/booking";
 import { cn } from "@/lib/utils";
 
@@ -13,6 +14,7 @@ import { cn } from "@/lib/utils";
 // Contact is absent because the panel closes on it as its own CTA below.
 const PANEL_PAGES = [
   { label: "Book a Demo", href: BOOKING_URL },
+  { label: "Pricing", href: "/pricing" },
   { label: "Security", href: "/security" },
   { label: "FAQ", href: "/faq" },
   { label: "Privacy", href: "/privacy" },
@@ -41,9 +43,29 @@ function MenuIcon({ open }: { open: boolean }) {
   );
 }
 
+/** Whether a visitor is signed in, asked once per route change; null until known. */
+function useSignedIn(pathname: string): boolean | null {
+  const [signedIn, setSignedIn] = useState<boolean | null>(null);
+  useEffect(() => {
+    let live = true;
+    fetch("/api/auth/session", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : { signedIn: false }))
+      .then((d: { signedIn?: boolean }) => live && setSignedIn(!!d.signedIn))
+      .catch(() => live && setSignedIn(false));
+    return () => {
+      live = false;
+    };
+  }, [pathname]);
+  return signedIn;
+}
+
 export function Nav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const signedIn = useSignedIn(pathname);
+  const account = signedIn
+    ? { label: "Account", href: "/account" }
+    : { label: "Log in", href: "/login" };
   const panelId = useId();
 
   const close = useCallback(() => setOpen(false), []);
@@ -122,8 +144,31 @@ export function Nav() {
           <a href={BOOKING_URL} className={cn(barLinkClass, "text-ink-mute")}>
             Book a Demo
           </a>
+          <Link
+            href="/pricing"
+            transitionTypes={["nav-forward"]}
+            aria-current={pathname === "/pricing" ? "page" : undefined}
+            className={cn(
+              barLinkClass,
+              pathname === "/pricing" ? "text-ink" : "text-ink-mute"
+            )}
+          >
+            Pricing
+          </Link>
         </div>
         <div className="flex items-center justify-end gap-3">
+          {/* Log in leads on to "Create an account" for newcomers. Hidden on phones, where it's in the menu. */}
+          <Link
+            href={account.href}
+            aria-current={pathname === account.href ? "page" : undefined}
+            className={cn(
+              "hidden h-8 items-center border border-rule px-3.5 font-display text-[13px] font-medium tracking-[0.2em] uppercase transition-colors hover:border-accent-deep hover:text-ink sm:flex",
+              pathname === account.href ? "text-ink" : "text-ink-mute",
+              signedIn === null && "invisible"
+            )}
+          >
+            {account.label}
+          </Link>
           <ThemeToggle />
           <button
             type="button"
@@ -167,6 +212,27 @@ export function Nav() {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <Link
+                    href={account.href}
+                    onClick={close}
+                    className="font-display block py-2 text-2xl font-light tracking-tight"
+                  >
+                    {account.label}
+                  </Link>
+                </li>
+                {signedIn ? (
+                  <li>
+                    <form action={logOutAction}>
+                      <button
+                        type="submit"
+                        className="font-display block w-full cursor-pointer py-2 text-left text-2xl font-light tracking-tight"
+                      >
+                        Log out
+                      </button>
+                    </form>
+                  </li>
+                ) : null}
               </ul>
 
               <Link

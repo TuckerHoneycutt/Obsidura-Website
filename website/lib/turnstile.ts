@@ -4,8 +4,8 @@
 const SITEVERIFY_URL =
   "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 
-// The widget renders with action "contact"; a token minted for any other
-// action (or another site) is rejected.
+// Each widget renders with an action ("contact", "signup", "login", ...); a token
+// minted for any other action (or another site) is rejected.
 export const TURNSTILE_ACTION = "contact";
 
 const ALLOWED_HOSTNAMES = new Set(["obsidura.com", "www.obsidura.com"]);
@@ -26,7 +26,8 @@ type SiteverifyResponse = {
 export async function verifyTurnstile(
   token: string,
   secret: string | undefined,
-  remoteIp?: string
+  remoteIp: string | undefined,
+  expectedAction: string
 ): Promise<TurnstileResult> {
   if (!secret) {
     // Loud in production so the check can't quietly ship disabled.
@@ -68,7 +69,7 @@ export async function verifyTurnstile(
       console.warn("Turnstile hostname mismatch:", data.hostname);
       return "failed";
     }
-    if (data.action !== TURNSTILE_ACTION) {
+    if (data.action !== expectedAction) {
       console.warn("Turnstile action mismatch:", data.action);
       return "failed";
     }

@@ -22,6 +22,9 @@
   /* Gold leaf: the one sacred color, reserved for the dominion cards */
   --gilt: #c9a86a;
   --gilt-glow: rgba(201, 168, 106, 0.1);
+  /* "All good" status in the customer portal (/account), its one hue besides gilt */
+  --ok: #74d3a2;
+  --ok-wash: #12301f;
   color-scheme: dark;
 }
 
@@ -41,6 +44,8 @@ html.light {
   --grain: rgba(0, 0, 0, 0.07);
   --gilt: #a5854a;
   --gilt-glow: rgba(165, 133, 74, 0.12);
+  --ok: #1d6b45;
+  --ok-wash: #e7f3ec;
   color-scheme: light;
 }
 
@@ -55,6 +60,10 @@ html.light {
   --color-accent: var(--accent);
   --color-accent-deep: var(--accent-deep);
   --color-accent-pale: var(--accent-pale);
+  --color-ok: var(--ok);
+  --color-ok-wash: var(--ok-wash);
+  --color-gilt: var(--gilt);
+  --color-gilt-glow: var(--gilt-glow);
   --font-sans: var(--font-display);
   --font-mono: var(--font-cutive);
   --font-display: var(--font-display), serif;

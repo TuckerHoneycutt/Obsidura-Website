@@ -1,4 +1,4 @@
-import { verifyTurnstile } from "@/lib/turnstile";
+import { TURNSTILE_ACTION, verifyTurnstile } from "@/lib/turnstile";
 
 export type ContactState = {
   ok: boolean;
@@ -206,7 +206,8 @@ export async function handleContactSubmission(
   const verification = await verifyTurnstile(
     input.turnstileToken ?? "",
     env.TURNSTILE_SECRET_KEY,
-    meta.ip
+    meta.ip,
+    TURNSTILE_ACTION
   );
   if (verification === "failed") {
     return {
