@@ -82,7 +82,7 @@ export default function FaqPage() {
             <p className="kicker mb-6 text-accent xl:absolute xl:top-[6.6rem] xl:right-full xl:mr-14 xl:mb-0 xl:w-36 xl:text-right">
               appendix i &mdash; questions
             </p>
-            <h1 className="font-display text-[clamp(2.2rem,4.8vw,3.5rem)] leading-[1.04] font-normal tracking-tight">
+            <h1 className="font-display text-[clamp(2.2rem,4.8vw,3.5rem)] leading-[1.04] font-light tracking-tight">
               Frequently asked{" "}
               <PointerHighlight pointerClassName="text-ink-mute">
                 <span className="headline-emph">questions.</span>

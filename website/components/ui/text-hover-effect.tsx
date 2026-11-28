@@ -40,7 +40,7 @@ export function TextHoverEffect({
     strokeWidth: 0.3,
     fontSize: 72,
     fontWeight: 500,
-    style: { fontFamily: "var(--font-outfit), sans-serif", fill: "transparent" },
+    style: { fontFamily: "var(--font-display), serif", fill: "transparent" },
   } as const;
 
   return (

@@ -1,7 +1,10 @@
+import { Inter } from "next/font/google";
 import type { ReactNode } from "react";
 import { LogoMark } from "@/components/logo-mark";
 import { cn } from "@/lib/utils";
 
+// Set like the pricing card (app/pricing/page.tsx): plain sans, a rounded warm card, the logo in a circle.
+const inter = Inter({ subsets: ["latin"], display: "swap" });
 
 /**
  * The one shell every auth screen shares, matching the pricing card. One column by default; with `aside`, the
@@ -40,7 +43,7 @@ export function AuthCard({
       <div className={cn("w-full", aside ? "max-w-[58rem]" : "max-w-[28rem]")}>
         <div
           className={cn(
-            "font-sans",
+            inter.className,
             "overflow-hidden rounded-lg border border-rule bg-paper-warm",
             aside && "grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[20rem_minmax(0,1fr)]"
           )}
@@ -56,7 +59,7 @@ export function AuthCard({
           </div>
         </div>
         {footer ? (
-          <p className={cn("font-sans", "mt-6 text-center text-[14px] text-ink-mute")}>{footer}</p>
+          <p className={cn(inter.className, "mt-6 text-center text-[14px] text-ink-mute")}>{footer}</p>
         ) : null}
       </div>
     </main>

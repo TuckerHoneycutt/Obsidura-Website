@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ViewTransition } from "react";
-import { Cormorant_Garamond, Outfit } from "next/font/google";
+import { Cormorant_Garamond, Cutive_Mono } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { MotionProvider } from "@/components/motion-provider";
 import { Nav } from "@/components/nav";
@@ -10,16 +10,14 @@ import { ViewportFrame } from "@/components/viewport-frame";
 import { SOCIALS } from "@/lib/socials";
 import "./globals.css";
 
-// The quiet sans for labels, the nav, body text and the app screens (pricing, sign-up, account).
-const outfit = Outfit({
-  variable: "--font-outfit",
-  weight: ["200", "300", "400", "500", "600"],
+const cutiveMono = Cutive_Mono({
+  variable: "--font-cutive",
+  weight: "400",
   subsets: ["latin"],
 });
 
-// Only for the OBSIDURA wordmark now; everything else is set in Outfit, like /pricing (2026-11-28).
 const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
+  variable: "--font-display",
   weight: ["300", "400", "500", "600", "700"],
   style: ["normal", "italic"],
   subsets: ["latin"],
@@ -83,7 +81,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${cormorant.variable} ${outfit.variable} h-full antialiased`}
+      className={`${cormorant.variable} ${cutiveMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <script

@@ -52,7 +52,7 @@ export function AccordionTrigger({
         )}
         {...props}
       >
-        <span className="font-display flex items-start gap-3 text-[1.375rem] leading-snug font-medium tracking-tight">
+        <span className="font-display flex items-start gap-3 text-[1.75rem] leading-snug font-medium tracking-tight">
           <MeanderMark size={10} className="mt-3 shrink-0 text-ink-faint" />
           {children}
         </span>

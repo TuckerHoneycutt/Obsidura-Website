@@ -89,7 +89,7 @@ export function ContactForm() {
     return (
       <FramePanel className="bg-paper-warm/40 px-6 py-10 sm:px-8">
         <p className="kicker text-accent">received</p>
-        <p className="font-display mt-4 text-3xl font-medium tracking-tight">
+        <p className="font-display mt-4 text-3xl font-light tracking-tight">
           Message sent.
         </p>
         <p className="body-copy mt-3 max-w-md">

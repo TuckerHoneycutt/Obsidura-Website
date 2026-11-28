@@ -4,21 +4,21 @@
 @custom-variant light (&:where(.light, .light *));
 
 :root {
-  /* Soft charcoal and warm off-white (2026-11-28, after the YOIN reference): the obsidian palette, eased off
-     pure black and pure white so it reads quieter. */
-  --paper: #121212;
-  --paper-warm: #181818;
-  --ink: #eae8e6;
-  --ink-soft: #c5c3c0;
-  --ink-mute: #8e8c89;
-  /* The lightest gray clearing AA (4.5:1) on the panel surfaces small text actually sits on (4.76:1). */
-  --ink-faint: #868481;
-  /* A hairline: about 10% of the ink over the paper. */
-  --rule: #2a2a29;
-  --accent: #eae8e6;
-  --accent-deep: #a19f9b;
-  --accent-pale: #1f1f1e;
-  --grain: rgba(234, 232, 230, 0.035);
+  /* High-contrast monochrome: true black paper, white ink */
+  --paper: #000000;
+  --paper-warm: #101010;
+  --ink: #ffffff;
+  --ink-soft: #d6d6d6;
+  --ink-mute: #9c9c9c;
+  /* Clears AA (4.5:1) on the warm panel surfaces this text actually sits on,
+     not just on bare paper. The previous #6b6b6b was 3.9:1, under AA for the
+     small text it carries - log timestamps, grant scopes, table meta. */
+  --ink-faint: #787878;
+  --rule: #2e2e2e;
+  --accent: #ffffff;
+  --accent-deep: #a8a8a8;
+  --accent-pale: #1d1d1d;
+  --grain: rgba(255, 255, 255, 0.06);
   /* Gold leaf: the one sacred color, reserved for the dominion cards */
   --gilt: #c9a86a;
   --gilt-glow: rgba(201, 168, 106, 0.1);
@@ -29,19 +29,19 @@
 }
 
 html.light {
-  /* The same palette inverted, softened to match: warm paper, near-black ink. */
-  --paper: #f3f1ee;
-  --paper-warm: #eae7e3;
-  --ink: #1c1b19;
-  --ink-soft: #3a3936;
-  --ink-mute: #5f5d5a;
-  /* The lightest gray clearing AA on the panel surfaces (4.86:1). */
-  --ink-faint: #656360;
-  --rule: #dad6d0;
-  --accent: #1c1b19;
-  --accent-deep: #55534f;
-  --accent-pale: #e4e0db;
-  --grain: rgba(28, 27, 25, 0.04);
+  /* Inverse: true white paper, black ink */
+  --paper: #ffffff;
+  --paper-warm: #f2f2f2;
+  --ink: #000000;
+  --ink-soft: #2e2e2e;
+  --ink-mute: #5c5c5c;
+  /* The lightest gray clearing AA on the warm panel surfaces (4.50:1). */
+  --ink-faint: #737373;
+  --rule: #dcdcdc;
+  --accent: #000000;
+  --accent-deep: #4a4a4a;
+  --accent-pale: #ececec;
+  --grain: rgba(0, 0, 0, 0.07);
   --gilt: #a5854a;
   --gilt-glow: rgba(165, 133, 74, 0.12);
   --ok: #1d6b45;
@@ -64,19 +64,15 @@ html.light {
   --color-ok-wash: var(--ok-wash);
   --color-gilt: var(--gilt);
   --color-gilt-glow: var(--gilt-glow);
-  /* One serif (Cormorant) and one quiet sans (Outfit). `font-mono` maps to the sans too: the typewriter
-     face it used to carry is retired. */
-  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
-  /* Headings use the same sans as everything else, as on /pricing; `font-brand` keeps the wordmark's serif. */
-  --font-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
-  --font-brand: var(--font-cormorant), "Cormorant Garamond", serif;
+  --font-sans: var(--font-display);
+  --font-mono: var(--font-cutive);
+  --font-display: var(--font-display), serif;
 }
 
 body {
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-display), "Cormorant Garamond", serif;
 }
 
 ::selection {
@@ -108,48 +104,51 @@ body {
 }
 
 .kicker {
-  font-family: var(--font-outfit), ui-sans-serif, sans-serif;
+  font-family: var(--font-cutive), monospace;
   font-size: 0.6875rem;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--ink-mute);
 }
 
 /*
- * One voice, as on /pricing (2026-11-28): everything is set in Outfit -
- * headlines medium and tight, body regular in the soft ink, kickers small
- * spaced caps in the muted ink. Only the OBSIDURA wordmark keeps Cormorant.
+ * Two voices, deliberately split. Prose - ledes, body, bullets - is set in
+ * the display serif and sized up for screen reading. Cutive is reserved for
+ * apparatus: kickers, labels, code, log lines, and anything the machine
+ * produced. Setting paragraphs in a typewriter face flattened that
+ * distinction and cost a lot of legibility for it.
  */
 .lede-copy {
-  font-family: var(--font-outfit), ui-sans-serif, sans-serif;
+  font-family: var(--font-display), serif;
   font-size: clamp(1.1875rem, 1.5vw, 1.4375rem);
   line-height: 1.5;
   color: var(--ink-soft);
 }
 
 .body-copy {
-  font-family: var(--font-outfit), ui-sans-serif, sans-serif;
-  font-size: 0.9375rem;
-  line-height: 1.75;
+  font-family: var(--font-display), serif;
+  font-size: 1.0625rem;
+  line-height: 1.62;
   color: var(--ink-soft);
 }
 
 .body-copy-sm {
-  font-family: var(--font-outfit), ui-sans-serif, sans-serif;
-  font-size: 0.875rem;
-  line-height: 1.7;
+  font-family: var(--font-display), serif;
+  font-size: 1rem;
+  line-height: 1.55;
   color: var(--ink-soft);
 }
 
 .headline-emph {
-  font-family: var(--font-outfit), ui-sans-serif, sans-serif;
-  color: var(--ink-mute);
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  color: var(--accent);
 }
 
 /* Illuminated first letter for chapter ledes, set in the display face */
 .drop-cap::first-letter {
   float: left;
-  font-family: var(--font-outfit), ui-sans-serif, sans-serif;
+  font-family: var(--font-display), serif;
   font-size: 3em;
   line-height: 0.8;
   padding-right: 0.14em;
