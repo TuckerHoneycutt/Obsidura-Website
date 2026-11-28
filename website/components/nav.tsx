@@ -20,8 +20,9 @@ const PANEL_PAGES = [
   { label: "Privacy", href: "/privacy" },
 ] as const;
 
+// Small, widely spaced sans caps: the quiet nav of the softened palette (2026-11-28).
 const barLinkClass =
-  "link-sweep font-display text-[15px] font-medium tracking-[0.2em] uppercase transition-colors hover:text-ink";
+  "link-sweep font-sans text-[11px] font-light tracking-[0.22em] uppercase transition-colors hover:text-ink";
 
 function MenuIcon({ open }: { open: boolean }) {
   return (
@@ -68,6 +69,15 @@ export function Nav() {
     : { label: "Log in", href: "/login" };
   const panelId = useId();
 
+  // The bar's hairline only shows once the page has scrolled under it.
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   const close = useCallback(() => setOpen(false), []);
 
   // Route changes dismiss the panel, or it would hang open over the page it
@@ -103,13 +113,16 @@ export function Nav() {
 
   return (
     <motion.header
-      initial={{ opacity: 0, y: -12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
       // Named so the directional slide leaves it alone: the header is the
       // fixed point that tells you the page moved, not the viewport.
       style={{ viewTransitionName: "site-header" }}
-      className="sticky top-0 z-50 border-b border-rule bg-paper/85 backdrop-blur-sm"
+      className={cn(
+        "sticky top-0 z-50 border-b bg-paper/85 backdrop-blur-sm transition-colors duration-300",
+        scrolled || open ? "border-rule" : "border-transparent"
+      )}
     >
       {/* The viewport frame's top rule crosses the header 12px down, so from
           md (where the frame exists) the top padding carries that 12px extra:
@@ -121,7 +134,7 @@ export function Nav() {
       <nav className="mx-auto grid max-w-6xl grid-cols-[1fr_auto] items-center gap-6 px-6 py-4 md:pt-7 sm:grid-cols-[auto_1fr_auto] lg:grid-cols-[1fr_auto_1fr]">
         <Link href="/" className="group flex w-max items-center gap-1.5">
           <LogoMark size={26} />
-          <span className="font-display text-xl leading-none font-medium tracking-[0.3em] uppercase">
+          <span className="font-brand text-xl leading-none font-medium tracking-[0.3em] uppercase">
             Obsidura
           </span>
         </Link>
@@ -162,7 +175,7 @@ export function Nav() {
             href={account.href}
             aria-current={pathname === account.href ? "page" : undefined}
             className={cn(
-              "hidden h-8 items-center border border-rule px-3.5 font-display text-[13px] font-medium tracking-[0.2em] uppercase transition-colors hover:border-accent-deep hover:text-ink sm:flex",
+              "hidden h-8 items-center border border-rule px-3.5 font-sans text-[11px] font-light tracking-[0.22em] uppercase transition-colors hover:border-accent-deep hover:text-ink sm:flex",
               pathname === account.href ? "text-ink" : "text-ink-mute",
               signedIn === null && "invisible"
             )}
@@ -206,7 +219,7 @@ export function Nav() {
                     <Link
                       href={link.href}
                       onClick={close}
-                      className="font-display block py-2 text-2xl font-light tracking-tight"
+                      className="font-display block py-2 text-2xl font-medium tracking-tight"
                     >
                       {link.label}
                     </Link>
@@ -216,7 +229,7 @@ export function Nav() {
                   <Link
                     href={account.href}
                     onClick={close}
-                    className="font-display block py-2 text-2xl font-light tracking-tight"
+                    className="font-display block py-2 text-2xl font-medium tracking-tight"
                   >
                     {account.label}
                   </Link>
@@ -226,7 +239,7 @@ export function Nav() {
                     <form action={logOutAction}>
                       <button
                         type="submit"
-                        className="font-display block w-full cursor-pointer py-2 text-left text-2xl font-light tracking-tight"
+                        className="font-display block w-full cursor-pointer py-2 text-left text-2xl font-medium tracking-tight"
                       >
                         Log out
                       </button>

@@ -4,11 +4,11 @@ import { motion, type Variants } from "motion/react";
 import { cn } from "@/lib/utils";
 
 const variants: Variants = {
-  hidden: { opacity: 0, y: 24 },
+  // A plain half-second fade, no movement (owner, 2026-11-28).
+  hidden: { opacity: 0 },
   visible: (delay: number = 0) => ({
     opacity: 1,
-    y: 0,
-    transition: { duration: 0.7, ease: [0.21, 0.47, 0.32, 0.98], delay },
+    transition: { duration: 0.5, ease: "easeOut", delay },
   }),
 };
 

@@ -2,13 +2,12 @@
 
 import { motion } from "motion/react";
 import { HoverBorderGradient } from "@/components/ui/hover-border-gradient";
-import { Spotlight } from "@/components/ui/spotlight";
 import { BOOKING_URL } from "@/lib/booking";
 
 const rise = (delay: number) => ({
-  initial: { opacity: 0, y: 26 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.8, ease: [0.21, 0.47, 0.32, 0.98] as const, delay },
+  initial: { opacity: 0 },
+  animate: { opacity: 1 },
+  transition: { duration: 0.5, ease: "easeOut" as const, delay },
 });
 
 /**
@@ -19,11 +18,10 @@ const rise = (delay: number) => ({
 export function Lead({ next }: { next: string }) {
   return (
     <section className="relative overflow-clip">
-      <Spotlight />
       <div className="relative mx-auto flex min-h-[calc(100svh-4rem)] max-w-6xl flex-col items-center justify-center px-5 text-center md:min-h-[calc(100svh-4.8125rem)]">
         <motion.h1
           {...rise(0)}
-          className="font-display text-[clamp(2.4rem,5.4vw,5.25rem)] leading-[1.02] font-light tracking-tight"
+          className="font-display text-[clamp(2.4rem,5.4vw,5.25rem)] leading-[1.02] font-normal tracking-tight"
         >
           The Unified Lifecycle for Software
         </motion.h1>

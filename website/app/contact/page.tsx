@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/contact-form";
 import { SocialGlyph } from "@/components/social-icons";
-import { CardSpotlight } from "@/components/ui/card-spotlight";
 import { FramePanel } from "@/components/ui/frame-panel";
 import { MeanderMark } from "@/components/ui/meander-mark";
 import { SOCIALS } from "@/lib/socials";
@@ -56,13 +55,11 @@ export default function ContactPage() {
               {/* Each profile wears a frame-panel dress: glyph, platform,
                   handle. The glyphs render in currentColor so the brand
                   marks sit in the site's ink rather than their own colors. */}
-              {/* A pool of light follows the pointer across each card. */}
               <div className="mt-4 grid grid-cols-2 gap-2.5">
                 {SOCIALS.map(({ label, handle, href }) => (
-                  <CardSpotlight
+                  <div
                     key={href}
-                    radius={140}
-                    className="p-0 transition-colors hover:border-accent-deep"
+                    className="border border-rule bg-paper-warm transition-colors hover:border-accent-deep"
                   >
                     <a
                       href={href}
@@ -83,7 +80,7 @@ export default function ContactPage() {
                         </span>
                       </span>
                     </a>
-                  </CardSpotlight>
+                  </div>
                 ))}
               </div>
             </div>

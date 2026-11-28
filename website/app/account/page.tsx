@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { FormButton } from "@/components/account/form-button";
@@ -36,7 +35,6 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const inter = Inter({ subsets: ["latin"], display: "swap" });
 
 const nums = "[font-variant-numeric:lining-nums_tabular-nums]";
 const label = "text-[11px] leading-5 font-medium tracking-[0.14em] uppercase text-ink-mute";
@@ -71,7 +69,7 @@ export default async function AccountPage({
     <main
       id="content"
       tabIndex={-1}
-      className={cn(inter.className, "flex flex-1 justify-center px-5 pt-8 pb-16 outline-none sm:px-8 lg:pt-10")}
+      className={cn("font-sans", "flex flex-1 justify-center px-5 pt-8 pb-16 outline-none sm:px-8 lg:pt-10")}
     >
       <div className="w-full max-w-[1200px]">
         {/* Head: one line. Who and which organization on the left, Log out on the right. */}

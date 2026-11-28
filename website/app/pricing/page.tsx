@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import Link from "next/link";
 import { authLinkClass } from "@/components/auth/auth-card";
 import { FormMessage } from "@/components/auth/form-parts";
@@ -23,8 +22,6 @@ export const metadata: Metadata = {
   },
 };
 
-// cal.com's booking page sets its text in a plain sans (Inter); the card does the same.
-const inter = Inter({ subsets: ["latin"], display: "swap" });
 
 const PLAN_NAME = "Pantheon Engine";
 
@@ -99,7 +96,7 @@ async function signedIn(): Promise<boolean> {
   }
 }
 
-const card = cn(inter.className, "overflow-hidden rounded-lg border border-rule bg-paper-warm");
+const card = cn("font-sans", "overflow-hidden rounded-lg border border-rule bg-paper-warm");
 
 function Identity() {
   return (

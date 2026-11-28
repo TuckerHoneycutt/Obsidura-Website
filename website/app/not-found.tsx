@@ -13,7 +13,7 @@ export default function NotFound() {
       <section className="relative">
         <div className="mx-auto max-w-3xl px-5 pt-16 pb-20 lg:pt-24 lg:pb-28">
           <p className="kicker mb-6 text-accent">nothing recorded here</p>
-          <h1 className="font-display text-[clamp(2.2rem,4.8vw,3.5rem)] leading-[1.04] font-light tracking-tight">
+          <h1 className="font-display text-[clamp(2.2rem,4.8vw,3.5rem)] leading-[1.04] font-normal tracking-tight">
             No such <span className="headline-emph">page.</span>
           </h1>
           <p className="lede-copy mt-6 max-w-xl">
