@@ -95,6 +95,9 @@ export default function RootLayout({
           attribute="class"
           defaultTheme="dark"
           enableSystem={false}
+          // A new key (2026-11-28) so a light choice saved under the old default key is forgotten and every
+          // visitor starts on dark again; the toggle still remembers new choices.
+          storageKey="obsidura-theme"
           disableTransitionOnChange
         >
           {/* First focusable on every page. Parked above the viewport and

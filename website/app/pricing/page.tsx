@@ -32,51 +32,60 @@ const PLAN_NAME = "Pantheon Engine";
 const ctaClass =
   "w-full rounded-md !py-2.5 ![font-family:inherit] !text-[14px] !font-semibold !tracking-normal !normal-case";
 
-// One card each in the carousel, in this order; cost last. Cost depends on whether usage billing is on (see Price).
+// One card each in the carousel, in this order (the owner's value proposition, 2026-11-28).
 function included(usage: boolean): Feature[] {
   return [
     {
-      title: "Hosting",
-      summary: "Your own deployment, backed up and always available.",
-      detail:
-        "Your company gets its own Pantheon on its own server, shared with no one. We run it, back it up and keep it online, so your apps are there whenever your team needs them.",
-    },
-    {
       title: "Security",
-      summary: "Your data stays yours. Everyone reaches only what you grant.",
+      summary: "Your data stays yours.",
       detail:
-        "Each person, app and task reaches only what you've granted. Tasks run isolated, and outside calls go only where you allow, so your data doesn't leak.",
-    },
-    {
-      title: "Personalization",
-      summary: "Intelligent apps that look and work the way you want.",
-      detail:
-        "Build apps around your own data and the services you already use. Make them look like your brand and work the way your team does.",
+        "Malicious actors can't get to your data, and people in your organization reach only what you choose to give them.",
     },
     {
       title: "Maintenance",
-      summary: "Updates and patches handled, so apps stay secure.",
+      summary: "Kept current, secure and connected.",
       detail:
-        "We keep your deployment updated and patched, and keep its connections to the outside world working, so nothing quietly breaks.",
+        "Your software lives out in the world, so we keep it patched, secure and able to talk to the services it depends on.",
+    },
+    {
+      title: "Survivability",
+      summary: "Backed up and always available.",
+      detail: "Your data is backed up, and your applications stay available whenever your team needs them.",
+    },
+    {
+      title: "Hosting",
+      summary: "Can live anywhere.",
+      detail: "Your deployment can run wherever you need it to be, and we look after it there.",
+    },
+    {
+      title: "Agent nativity",
+      summary: "Agents can use everything, safely.",
+      detail:
+        "Everything in your system can be used by agents, but only in the ways you grant. They do useful work without being prompt-injected into leaking your data.",
     },
     {
       title: "Auditability",
       summary: "A record of what happened, what changed and when.",
-      detail: "Every run, change and outside call is recorded. You can always see who did what, and when.",
+      detail:
+        "The facts of everything that happens on the system are recorded, so you can always tell what happened, what changed and when.",
     },
     usage
       ? {
           title: "Cost",
-          summary: "A flat fee for access. Pay only for what you run.",
+          summary: "Pay only while it runs.",
           detail:
-            "Access is one flat monthly price. What your apps run is billed separately by API tokens, so you pay for work actually done and nothing for idle time.",
+            "Access is one flat monthly price. What your apps run is billed by API tokens, so you pay only for the time they're actually working.",
         }
       : {
           title: "Cost",
-          summary: "One flat monthly fee. No servers or licenses to buy.",
-          detail:
-            "One price covers your deployment, its hosting and its upkeep. There's nothing extra to install, license or run yourself.",
+          summary: "Pay only while it runs.",
+          detail: "Software runs only as long as it needs to, and no longer, so you pay only for the time it's running.",
         },
+    {
+      title: "Personalization",
+      summary: "Looks and works the way you want.",
+      detail: "Make it look the way you want and do what you need, with your own data or outside services.",
+    },
   ];
 }
 
