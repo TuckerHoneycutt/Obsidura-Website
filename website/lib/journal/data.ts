@@ -1,6 +1,7 @@
 import "server-only";
 
 import { and, desc, eq } from "drizzle-orm";
+import { connection } from "next/server";
 
 import { db, schema } from "@/lib/db";
 
@@ -59,6 +60,8 @@ async function guard<T>(query: () => Promise<T>, fallback: () => T): Promise<T> 
 
 /** Entries newest first, optionally for one author. */
 export async function listEntries(author?: string): Promise<JournalEntry[]> {
+  // Entries change at any time: render per request, never at build (there's no database during the build).
+  await connection();
   return guard(
     () =>
       db()
@@ -71,6 +74,7 @@ export async function listEntries(author?: string): Promise<JournalEntry[]> {
 }
 
 export async function getEntry(author: string, slug: string): Promise<JournalEntry | null> {
+  await connection();
   return guard(
     async () => {
       const [row] = await db()
