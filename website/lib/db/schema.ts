@@ -245,3 +245,29 @@ export const stripeEvents = pgTable("stripe_events", {
   type: text("type").notNull(),
   receivedAt: timestamp("received_at", { withTimezone: true }).notNull().defaultNow(),
 });
+
+/**
+ * Journal entries (/journal). Each belongs to one of the fixed authors in lib/journal/authors.ts (`author` is
+ * that slug); only the signed-in owner mapped to the author may write or edit it. Everyone else reads.
+ */
+export const journalEntries = pgTable(
+  "journal_entries",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    author: text("author").notNull(),
+    // URL part, unique per author: /journal/<author>/<slug>.
+    slug: text("slug").notNull(),
+    title: text("title").notNull(),
+    // Plain text; blank lines separate paragraphs.
+    body: text("body").notNull(),
+    publishedAt: timestamp("published_at", { withTimezone: true }).notNull().defaultNow(),
+    createdByUserId: uuid("created_by_user_id").references(() => users.id, { onDelete: "set null" }),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    uniqueIndex("journal_entries_author_slug_key").on(t.author, t.slug),
+    index("journal_entries_published_at_idx").on(t.publishedAt),
+    check("journal_entries_slug_format", sql`${t.slug} ~ '^[a-z0-9]+(-[a-z0-9]+)*$'`),
+  ],
+);

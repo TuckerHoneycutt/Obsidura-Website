@@ -18,6 +18,7 @@ const PANEL_PAGES = [
   { label: "Security", href: "/security" },
   { label: "FAQ", href: "/faq" },
   { label: "Privacy", href: "/privacy" },
+  { label: "Journal", href: "/journal" },
 ] as const;
 
 const barLinkClass =
@@ -170,6 +171,19 @@ export function Nav() {
             {account.label}
           </Link>
           <ThemeToggle />
+          {/* The bar's last item, at the far right. Below lg it's in the menu panel instead. */}
+          <Link
+            href="/journal"
+            transitionTypes={["nav-forward"]}
+            aria-current={pathname.startsWith("/journal") ? "page" : undefined}
+            className={cn(
+              barLinkClass,
+              "hidden translate-y-[2px] lg:inline",
+              pathname.startsWith("/journal") ? "text-ink" : "text-ink-mute"
+            )}
+          >
+            Journal
+          </Link>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
