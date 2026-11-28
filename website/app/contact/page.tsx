@@ -24,11 +24,11 @@ export default function ContactPage() {
       <section className="relative overflow-hidden">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 pt-12 pb-14 lg:grid-cols-[1fr_1.15fr] lg:gap-14 lg:pt-16 lg:pb-16">
           <div>
-            <h1 className="font-display text-[clamp(2.4rem,5.2vw,3.9rem)] leading-[1.02] font-light tracking-tight">
-              Speak <span className="headline-emph">to us.</span>
-            </h1>
+            {/* No visible headline (owner, 2026-11-28): the page opens on the ways to reach us. The heading
+                stays for screen readers and search. */}
+            <h1 className="sr-only">Contact Obsidura</h1>
 
-            <div className="mt-8 space-y-4">
+            <div className="space-y-4">
               <FramePanel className="inline-block bg-paper-warm/40 px-4 py-3">
                 <p className="kicker flex items-center gap-2.5">
                   <MeanderMark size={10} />
