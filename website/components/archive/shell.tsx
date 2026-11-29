@@ -68,12 +68,9 @@ function Colophon({ base, owner }: { base: string; owner: boolean }) {
   const quiet = cn(hoverLine, "cursor-pointer text-[#888] hover:text-white");
   return (
     <div className="text-[12px] leading-[2] text-[#888]">
-      <p>
-        A collection of writings
-        <br />
-        Obsidura
-        <br />© {roman(new Date().getFullYear())}
-      </p>
+      {/* The same gray as the inactive navigation above (About, Index). */}
+      <p className="text-[#999]">A collection of writings</p>
+      <p>Obsidura © {roman(new Date().getFullYear())}</p>
       {owner ? (
         <form action={logOutAction} className="mt-[10px]">
           <button type="submit" className={quiet}>
