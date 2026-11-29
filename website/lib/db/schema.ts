@@ -279,10 +279,15 @@ export const archiveSubscribers = pgTable(
     id: uuid("id").primaryKey().defaultRandom(),
     // Normalized (lib/db/email.ts), so one address can't subscribe twice in different cases.
     email: email("email"),
+    // The private part of this subscriber's unsubscribe link, so nobody can unsubscribe someone else.
+    token: text("token")
+      .notNull()
+      .default(sql`replace(gen_random_uuid()::text, '-', '')`),
     createdAt: createdAt(),
   },
   (t) => [
     uniqueIndex("archive_subscribers_email_key").on(t.email),
+    uniqueIndex("archive_subscribers_token_key").on(t.token),
     check("archive_subscribers_email_normalized", sql`${t.email} = lower(btrim(${t.email}))`),
   ],
 );

@@ -1,0 +1,2 @@
+ALTER TABLE "archive_subscribers" ADD COLUMN "token" text DEFAULT replace(gen_random_uuid()::text, '-', '') NOT NULL;--> statement-breakpoint
+CREATE UNIQUE INDEX "archive_subscribers_token_key" ON "archive_subscribers" ("token");

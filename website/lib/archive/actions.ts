@@ -10,6 +10,7 @@ import { db, schema } from "@/lib/db";
 import { normalizeEmail } from "@/lib/db/email";
 
 import { formatNumber } from "./format";
+import { notifySubscribers, unsubscribe } from "./notify";
 import { authorFor } from "./owners";
 import { archiveBase, archivePath } from "./paths";
 
@@ -49,7 +50,10 @@ export async function createEntryAction(_prev: EntryFormState, form: FormData): 
     .insert(archiveEntries)
     // The local test account has no row in users, so it's recorded as nobody.
     .values({ author: author.slug, title: input.title, body: input.body, createdByUserId: isTestUser(user) ? null : user.id })
-    .returning({ number: archiveEntries.number });
+    .returning({ number: archiveEntries.number, publishedAt: archiveEntries.publishedAt });
+
+  // Subscribers hear about new entries only, never edits. Failures are logged, not shown: the entry is published.
+  await notifySubscribers({ number: entry.number, author: author.slug, title: input.title, publishedAt: entry.publishedAt });
 
   revalidatePath("/archive", "layout");
   redirect(archivePath(base, `/${formatNumber(entry.number)}`));
@@ -99,4 +103,11 @@ export async function subscribeAction(_prev: SubscribeState, form: FormData): Pr
   }
   // Same answer whether or not the address was already on the list, so the form can't be used to check who is.
   return { ok: true };
+}
+
+/** The Unsubscribe button on /unsubscribe (reached from the link in each email). */
+export async function unsubscribeAction(_prev: { done?: boolean }, form: FormData): Promise<{ done?: boolean }> {
+  await unsubscribe(String(form.get("token") ?? ""));
+  // Same answer for an unknown or already-used link: there's nothing more to undo either way.
+  return { done: true };
 }
