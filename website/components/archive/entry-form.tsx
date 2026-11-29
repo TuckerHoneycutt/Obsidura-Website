@@ -2,9 +2,13 @@
 
 import Link from "next/link";
 import { useActionState, useRef, useState } from "react";
+import { EntryBody } from "@/components/archive/body";
 import type { EntryFormState } from "@/lib/archive/actions";
+import { cn } from "@/lib/utils";
 
 const fieldClass = "w-full border-b border-[#555] bg-transparent text-white outline-none placeholder:text-[#777] focus:border-[#999]";
+const tabClass = (active: boolean) =>
+  cn("cursor-pointer underline-offset-[5px] decoration-1 hover:underline", active ? "text-white underline" : "text-[#999] hover:text-white");
 const quietButton = "cursor-pointer text-[#999] underline-offset-[5px] decoration-1 hover:text-white hover:underline disabled:cursor-wait";
 
 // Same limit as the upload route (lib/archive/files.ts); photos above it, or wider than this, are shrunk first.
@@ -51,6 +55,13 @@ export function EntryForm({
   const fileRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState<string | null>(null);
   const [uploadError, setUploadError] = useState<string | null>(null);
+  // Preview shows the entry as readers will see it, pictures and all. The fields stay in the form underneath.
+  const [preview, setPreview] = useState<{ title: string; body: string } | null>(null);
+  const titleRef = useRef<HTMLInputElement>(null);
+
+  function showPreview() {
+    setPreview({ title: titleRef.current?.value.trim() ?? "", body: bodyRef.current?.value ?? "" });
+  }
 
   /** Puts a line into the text at the cursor, as its own paragraph. */
   function insertBlock(line: string) {
@@ -96,10 +107,36 @@ export function EntryForm({
   return (
     <form action={formAction} className="max-w-[620px]">
       {entryKey ? <input type="hidden" name="key" value={entryKey} /> : null}
+      {/* Write / Preview */}
+      <div role="tablist" aria-label="Editor" className="mb-[26px] flex gap-[22px] text-[14px]">
+        <button type="button" role="tab" aria-selected={!preview} onClick={() => setPreview(null)} className={tabClass(!preview)}>
+          Write
+        </button>
+        <button type="button" role="tab" aria-selected={!!preview} onClick={showPreview} className={tabClass(!!preview)}>
+          Preview
+        </button>
+      </div>
+
+      {preview ? (
+        <div className="min-h-[18rem]">
+          <h2 className="text-[32px] leading-[1.05] text-white">{preview.title || "Untitled"}</h2>
+          <div className="mt-[30px] border-t border-[#292929] pt-[30px]">
+            {preview.body.trim() ? (
+              <EntryBody body={preview.body} />
+            ) : (
+              <p className="text-[18px] text-[#777]">Nothing written yet.</p>
+            )}
+          </div>
+        </div>
+      ) : null}
+
+      {/* Hidden, not removed, while previewing: the form still sends what was written. */}
+      <div className={preview ? "hidden" : undefined}>
       <label htmlFor="entry-title" className="sr-only">
         Title
       </label>
       <input
+        ref={titleRef}
         id="entry-title"
         name="title"
         required
@@ -128,6 +165,7 @@ export function EntryForm({
         </button>
         <span className="text-[#777]">Images appear in the entry; other files are offered as downloads. Up to 4.5 MB each.</span>
         <input ref={fileRef} type="file" multiple className="hidden" onChange={(e) => attach(e.target.files)} />
+      </div>
       </div>
       {uploadError ? (
         <p aria-live="polite" className="mt-[10px] text-[14px] text-white">
