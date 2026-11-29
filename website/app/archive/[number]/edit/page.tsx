@@ -23,12 +23,12 @@ export default async function EditEntryPage({ params }: { params: Promise<{ numb
     <ArchiveShell base={base} active={null} owner label={`Edit ${formatNumber(entry.number)}`}>
       <EntryForm
         action={updateEntryAction}
-        number={entry.number}
+        entryKey={entry.key}
         initial={{ title: entry.title, body: entry.body }}
         cancelHref={href}
         submitLabel="Save changes"
         pendingLabel="Saving…"
-        note={`Stays ${formatNumber(entry.number)}, signed ${getAuthor(entry.author)?.label ?? "Obsidura"}, with its original date.`}
+        note={`Keeps its author (${getAuthor(entry.author)?.label ?? "Obsidura"}) and its original date.`}
       />
     </ArchiveShell>
   );

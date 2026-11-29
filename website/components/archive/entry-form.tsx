@@ -31,7 +31,7 @@ async function shrink(file: File): Promise<File> {
 /** Writing or editing an entry: a title and the text. Number, author and time are added on publishing. */
 export function EntryForm({
   action,
-  number,
+  entryKey,
   initial,
   cancelHref,
   submitLabel,
@@ -39,7 +39,7 @@ export function EntryForm({
   note,
 }: {
   action: (state: EntryFormState, form: FormData) => Promise<EntryFormState>;
-  number?: number;
+  entryKey?: number;
   initial: { title: string; body: string };
   cancelHref: string;
   submitLabel: string;
@@ -95,7 +95,7 @@ export function EntryForm({
 
   return (
     <form action={formAction} className="max-w-[620px]">
-      {number ? <input type="hidden" name="number" value={number} /> : null}
+      {entryKey ? <input type="hidden" name="key" value={entryKey} /> : null}
       <label htmlFor="entry-title" className="sr-only">
         Title
       </label>

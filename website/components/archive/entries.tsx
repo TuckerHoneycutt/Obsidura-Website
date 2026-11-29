@@ -2,7 +2,8 @@ import Link from "next/link";
 import { hoverLine } from "@/components/archive/shell";
 import { getAuthor } from "@/lib/archive/authors";
 import type { ArchiveEntry } from "@/lib/archive/data";
-import { formatNumber, formatStamp } from "@/lib/archive/format";
+import { When } from "@/components/archive/when";
+import { formatNumber } from "@/lib/archive/format";
 import { archivePath } from "@/lib/archive/paths";
 
 const paragraphs = (body: string) => body.split(/\n\s*\n/).filter((p) => p.trim());
@@ -30,17 +31,23 @@ function blocks(body: string): Block[] {
 }
 
 /** The first paragraph of writing, skipping pictures and files: the list's preview of an entry. */
+/** The entry's first picture, for its preview in the list. */
+function firstPicture(body: string): { label: string; url: string } | null {
+  for (const b of blocks(body)) if (b.kind === "picture") return b;
+  return null;
+}
+
 function opening(body: string): string {
   for (const b of blocks(body)) if (b.kind === "text") return b.text;
   return "";
 }
 
-/** "Jarrett — 29.11.2026 / 23:04": who and when, filled in from the entry itself. */
+/** "Jarrett — September 3, 2026 at 6:00 pm": who and when, filled in from the entry itself. */
 export function EntryByline({ entry }: { entry: ArchiveEntry }) {
   return (
     <p className="text-[14px] leading-snug text-[#AAA]">
       {getAuthor(entry.author)?.label ?? "Obsidura"} &mdash;{" "}
-      <time dateTime={entry.publishedAt.toISOString()}>{formatStamp(entry.publishedAt)}</time>
+      <When date={entry.publishedAt.toISOString()} />
     </p>
   );
 }
@@ -52,8 +59,10 @@ export function EntryList({ entries, base, empty }: { entries: ArchiveEntry[]; b
     <ol>
       {entries.map((e) => {
         const href = archivePath(base, `/${formatNumber(e.number)}`);
+        const picture = firstPicture(e.body);
+        const text = opening(e.body);
         return (
-          <li key={e.number} className="border-b border-[#292929] py-[25px] first:pt-0">
+          <li key={e.key} className="border-b border-[#292929] py-[25px] first:pt-0">
             <article>
               <p className="text-[11px] leading-none tracking-[2px] text-[#888]">{formatNumber(e.number)}</p>
               <h2 className="mt-[12px] text-[32px] leading-[1.05] text-white">
@@ -64,7 +73,13 @@ export function EntryList({ entries, base, empty }: { entries: ArchiveEntry[]; b
               <div className="mt-[12px]">
                 <EntryByline entry={e} />
               </div>
-              <p className="mt-[18px] max-w-[620px] text-[18px] leading-[1.5] text-white">{opening(e.body)}</p>
+              {picture ? (
+                <Link href={href} tabIndex={-1} aria-hidden className="mt-[22px] block max-w-[620px]">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- uploads of any size, served from the archive */}
+                  <img src={picture.url} alt="" loading="lazy" className="aspect-[3/2] w-full object-cover" />
+                </Link>
+              ) : null}
+              {text ? <p className="mt-[18px] max-w-[620px] text-[18px] leading-[1.5] text-white">{text}</p> : null}
             </article>
           </li>
         );

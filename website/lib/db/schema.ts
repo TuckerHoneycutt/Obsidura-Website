@@ -254,7 +254,8 @@ export const archiveEntries = pgTable(
   "archive_entries",
   {
     id: uuid("id").primaryKey().defaultRandom(),
-    // Given on publishing, in order (1, 2, 3…), and never reused: the entry's address is its number.
+    // A fixed id, given on publishing and never reused. Not what readers see: the shown number (001, 002…) is the
+    // entry's place among the current entries, counted in lib/archive/data.ts.
     number: integer("number").notNull().generatedAlwaysAsIdentity(),
     author: text("author").notNull(),
     title: text("title").notNull(),

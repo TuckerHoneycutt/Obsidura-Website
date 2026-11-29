@@ -5,7 +5,7 @@ import { eq } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 
 import { getAuthor } from "./authors";
-import { formatNumber, formatStamp } from "./format";
+import { ARCHIVE_TIME_ZONE, formatNumber, formatWhen } from "./format";
 
 const ARCHIVE_URL = "https://archive.obsidura.com";
 const FROM = "Archive <contact@obsidura.com>";
@@ -23,7 +23,7 @@ const escape = (s: string) =>
  */
 export function newEntryEmail(entry: NewEntry, unsubscribeUrl: string) {
   const number = formatNumber(entry.number);
-  const byline = `${getAuthor(entry.author)?.label ?? "Obsidura"} — ${formatStamp(entry.publishedAt)}`;
+  const byline = `${getAuthor(entry.author)?.label ?? "Obsidura"} — ${formatWhen(entry.publishedAt, ARCHIVE_TIME_ZONE, true)}`;
   const entryUrl = `${ARCHIVE_URL}/${number}`;
   const serif = "Georgia, 'Times New Roman', Times, serif";
 

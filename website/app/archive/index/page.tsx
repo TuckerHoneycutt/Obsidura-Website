@@ -3,14 +3,15 @@ import Link from "next/link";
 import { Brand, hoverLine, labelClass } from "@/components/archive/shell";
 import { getAuthor } from "@/lib/archive/authors";
 import { listEntries } from "@/lib/archive/data";
-import { formatNumber, formatStamp } from "@/lib/archive/format";
+import { When } from "@/components/archive/when";
+import { formatNumber } from "@/lib/archive/format";
 import { archiveBase, archivePath } from "@/lib/archive/paths";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Index", alternates: { canonical: "/index" } };
 
 // Number, title, author, published: one row per entry, and the same columns for the heading.
-const row = "grid grid-cols-[3.5rem_minmax(0,1fr)] gap-x-4 sm:grid-cols-[4.5rem_minmax(0,1fr)_8rem_11rem] sm:gap-x-6 sm:px-[6px]";
+const row = "grid grid-cols-[3.5rem_minmax(0,1fr)] gap-x-4 sm:grid-cols-[4.5rem_minmax(0,1fr)_7rem_15.5rem] sm:gap-x-6 sm:px-[6px]";
 
 /** Every entry on one page, as a table of contents. Full width, without the sidebar; Close goes back. */
 export default async function IndexPage() {
@@ -35,7 +36,7 @@ export default async function IndexPage() {
           </div>
           {entries.length ? (
             entries.map((e) => (
-              <div role="row" key={e.number} className={cn(row, "items-baseline border-b border-[#292929] py-[18px] text-[16px]")}>
+              <div role="row" key={e.key} className={cn(row, "items-baseline border-b border-[#292929] py-[18px] text-[16px]")}>
                 <span role="cell" className="text-[#888]">{formatNumber(e.number)}</span>
                 <span role="cell">
                   <Link href={archivePath(base, `/${formatNumber(e.number)}`)} className={cn(hoverLine, "text-white")}>
@@ -43,12 +44,12 @@ export default async function IndexPage() {
                   </Link>
                   {/* Phones: author and date under the title, where the columns don't fit. */}
                   <span className="mt-1 block text-[14px] text-[#AAA] sm:hidden">
-                    {getAuthor(e.author)?.label} — {formatStamp(e.publishedAt)}
+                    {getAuthor(e.author)?.label} — <When date={e.publishedAt.toISOString()} />
                   </span>
                 </span>
                 <span role="cell" className="hidden text-white sm:block">{getAuthor(e.author)?.label}</span>
                 <span role="cell" className="hidden text-[#AAA] sm:block">
-                  <time dateTime={e.publishedAt.toISOString()}>{formatStamp(e.publishedAt)}</time>
+                  <When date={e.publishedAt.toISOString()} />
                 </span>
               </div>
             ))

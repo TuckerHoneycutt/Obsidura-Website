@@ -1,20 +1,30 @@
 /** Entry numbers are shown three digits wide: 1 → "001". */
 export const formatNumber = (n: number) => String(n).padStart(3, "0");
 
-const parts = new Intl.DateTimeFormat("en-GB", {
-  day: "2-digit",
-  month: "2-digit",
-  year: "numeric",
-  hour: "2-digit",
-  minute: "2-digit",
-  hourCycle: "h23",
-  timeZone: "America/Chicago",
-});
+/** The authors' time zone: what the server shows, and what emails state. */
+export const ARCHIVE_TIME_ZONE = "America/Chicago";
 
-/** "29.11.2026 / 23:04", in Central time (where the authors are). */
-export function formatStamp(d: Date): string {
-  const p = Object.fromEntries(parts.formatToParts(d).map((x) => [x.type, x.value]));
-  return `${p.day}.${p.month}.${p.year} / ${p.hour}:${p.minute}`;
+/**
+ * "September 3, 2026 at 6:00 pm", in the given time zone (the reader's own when left out). With `zone`,
+ * the zone's short name follows: "… at 6:00 pm CST".
+ */
+export function formatWhen(d: Date, timeZone?: string, zone = false): string {
+  const p = Object.fromEntries(
+    new Intl.DateTimeFormat("en-US", {
+      month: "long",
+      day: "numeric",
+      year: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+      hour12: true,
+      timeZone,
+      timeZoneName: zone ? "short" : undefined,
+    })
+      .formatToParts(d)
+      .map((x) => [x.type, x.value]),
+  );
+  const when = `${p.month} ${p.day}, ${p.year} at ${p.hour}:${p.minute} ${String(p.dayPeriod).toLowerCase()}`;
+  return zone && p.timeZoneName ? `${when} ${p.timeZoneName}` : when;
 }
 
 const ROMAN: [number, string][] = [

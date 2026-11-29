@@ -68,7 +68,7 @@ export default async function EntryPage({ params }: { params: Params }) {
               Edit
             </Link>
             <form action={deleteEntryAction}>
-              <input type="hidden" name="number" value={entry.number} />
+              <input type="hidden" name="key" value={entry.key} />
               <button type="submit" className={`${hoverLine} cursor-pointer text-[#999] hover:text-white`}>
                 Delete
               </button>

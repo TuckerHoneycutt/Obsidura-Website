@@ -9,6 +9,7 @@ import { isTestUser } from "@/lib/auth/test-account";
 import { db, schema } from "@/lib/db";
 import { normalizeEmail } from "@/lib/db/email";
 
+import { numberOf } from "./data";
 import { formatNumber } from "./format";
 import { notifySubscribers, unsubscribe } from "./notify";
 import { authorFor } from "./owners";
@@ -45,23 +46,23 @@ export async function createEntryAction(_prev: EntryFormState, form: FormData): 
   const input = read(form);
   if ("error" in input) return input;
 
-  // The number comes from the database: the next in sequence, never reused even after a delete.
   const [entry] = await db()
     .insert(archiveEntries)
     // The local test account has no row in users, so it's recorded as nobody.
     .values({ author: author.slug, title: input.title, body: input.body, createdByUserId: isTestUser(user) ? null : user.id })
-    .returning({ number: archiveEntries.number, publishedAt: archiveEntries.publishedAt });
+    .returning({ key: archiveEntries.number, publishedAt: archiveEntries.publishedAt });
+  const number = (await numberOf(entry.key)) ?? 1;
 
   // Subscribers hear about new entries only, never edits. Failures are logged, not shown: the entry is published.
-  await notifySubscribers({ number: entry.number, author: author.slug, title: input.title, publishedAt: entry.publishedAt });
+  await notifySubscribers({ number, author: author.slug, title: input.title, publishedAt: entry.publishedAt });
 
   revalidatePath("/archive", "layout");
-  redirect(archivePath(base, `/${formatNumber(entry.number)}`));
+  redirect(archivePath(base, `/${formatNumber(number)}`));
 }
 
 export async function updateEntryAction(_prev: EntryFormState, form: FormData): Promise<EntryFormState> {
-  const number = Number(form.get("number"));
-  const { author, base } = await requireAuthor(`/${formatNumber(number)}/edit`);
+  const key = Number(form.get("key"));
+  const { author, base } = await requireAuthor(`/${formatNumber((await numberOf(key)) ?? 1)}/edit`);
   const input = read(form);
   if ("error" in input) return input;
 
@@ -69,20 +70,20 @@ export async function updateEntryAction(_prev: EntryFormState, form: FormData): 
   const updated = await db()
     .update(archiveEntries)
     .set({ title: input.title, body: input.body })
-    .where(and(eq(archiveEntries.author, author.slug), eq(archiveEntries.number, number)))
-    .returning({ number: archiveEntries.number });
+    .where(and(eq(archiveEntries.author, author.slug), eq(archiveEntries.number, key)))
+    .returning({ key: archiveEntries.number });
   if (!updated.length) return { error: "That entry no longer exists.", ...input };
 
   revalidatePath("/archive", "layout");
-  redirect(archivePath(base, `/${formatNumber(number)}`));
+  redirect(archivePath(base, `/${formatNumber((await numberOf(key)) ?? 1)}`));
 }
 
 export async function deleteEntryAction(form: FormData): Promise<void> {
-  const number = Number(form.get("number"));
-  const { author, base } = await requireAuthor(`/${formatNumber(number)}`);
+  const key = Number(form.get("key"));
+  const { author, base } = await requireAuthor("/");
   await db()
     .delete(archiveEntries)
-    .where(and(eq(archiveEntries.author, author.slug), eq(archiveEntries.number, number)));
+    .where(and(eq(archiveEntries.author, author.slug), eq(archiveEntries.number, key)));
 
   revalidatePath("/archive", "layout");
   redirect(archivePath(base));
