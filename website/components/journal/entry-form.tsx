@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useActionState } from "react";
 import type { JournalFormState } from "@/lib/journal/actions";
+import { CATEGORIES } from "@/lib/journal/categories";
 import { journalButtonClass, journalButtonLineClass } from "./parts";
 
 const fieldClass =
@@ -19,7 +20,7 @@ export function EntryForm({
 }: {
   action: (prev: JournalFormState, form: FormData) => Promise<JournalFormState>;
   slug?: string;
-  defaults?: { title: string; body: string };
+  defaults?: { title: string; body: string; category: string };
   submitLabel: string;
   cancelHref: string;
 }) {
@@ -44,6 +45,24 @@ export function EntryForm({
           defaultValue={state.title ?? defaults?.title}
           className={`${fieldClass} font-display text-[1.5rem] font-light`}
         />
+      </div>
+      <div>
+        <label htmlFor="category" className={labelClass}>
+          Category
+        </label>
+        <select
+          id="category"
+          name="category"
+          required
+          defaultValue={state.category ?? defaults?.category ?? "notes"}
+          className={`${fieldClass} font-mono text-sm`}
+        >
+          {CATEGORIES.map((c) => (
+            <option key={c.slug} value={c.slug}>
+              {c.label}
+            </option>
+          ))}
+        </select>
       </div>
       <div>
         <label htmlFor="body" className={labelClass}>

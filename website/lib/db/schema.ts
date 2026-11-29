@@ -260,6 +260,8 @@ export const journalEntries = pgTable(
     title: text("title").notNull(),
     // Plain text; blank lines separate paragraphs.
     body: text("body").notNull(),
+    // One of the slugs in lib/journal/categories.ts.
+    category: text("category").notNull().default("notes"),
     publishedAt: timestamp("published_at", { withTimezone: true }).notNull().defaultNow(),
     createdByUserId: uuid("created_by_user_id").references(() => users.id, { onDelete: "set null" }),
     createdAt: createdAt(),
@@ -268,6 +270,7 @@ export const journalEntries = pgTable(
   (t) => [
     uniqueIndex("journal_entries_author_slug_key").on(t.author, t.slug),
     index("journal_entries_published_at_idx").on(t.publishedAt),
+    index("journal_entries_category_idx").on(t.category),
     check("journal_entries_slug_format", sql`${t.slug} ~ '^[a-z0-9]+(-[a-z0-9]+)*$'`),
   ],
 );

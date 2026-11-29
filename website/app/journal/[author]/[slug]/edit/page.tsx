@@ -24,7 +24,7 @@ export default async function EditEntryPage({ params }: { params: Params }) {
       <EntryForm
         action={updateEntryAction}
         slug={entry.slug}
-        defaults={{ title: entry.title, body: entry.body }}
+        defaults={{ title: entry.title, body: entry.body, category: entry.category }}
         submitLabel="Save changes"
         cancelHref={`/journal/${author.slug}/${entry.slug}`}
       />

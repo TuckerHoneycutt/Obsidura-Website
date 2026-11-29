@@ -10,6 +10,7 @@ import {
 } from "@/components/journal/parts";
 import { deleteEntryAction } from "@/lib/journal/actions";
 import { authorLabel, getAuthor } from "@/lib/journal/authors";
+import { getCategory } from "@/lib/journal/categories";
 import { getEntry } from "@/lib/journal/data";
 import { currentAuthor } from "@/lib/journal/owners";
 
@@ -48,7 +49,8 @@ export default async function EntryPage({ params }: { params: Params }) {
       title={entry.title}
       lede={
         <span className="font-mono text-[12px] text-ink-mute">
-          {formatDay(entry.publishedAt)} · {formatTime(entry.publishedAt)}
+          {getCategory(entry.category)?.label ?? "Notes"} · {formatDay(entry.publishedAt)} ·{" "}
+          {formatTime(entry.publishedAt)}
           {edited ? ` · edited ${formatDay(entry.updatedAt)}` : ""}
         </span>
       }

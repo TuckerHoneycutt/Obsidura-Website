@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AuthorFilter, EntryList, JournalShell, journalButtonClass } from "@/components/journal/parts";
+import { JournalBoard, JournalShell, journalButtonClass } from "@/components/journal/parts";
+import { getCategory } from "@/lib/journal/categories";
 import { listEntries } from "@/lib/journal/data";
 import { currentAuthor } from "@/lib/journal/owners";
 
@@ -10,13 +11,20 @@ export const metadata: Metadata = {
   alternates: { canonical: "/journal" },
 };
 
-export default async function JournalPage() {
+export default async function JournalPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ category?: string | string[] }>;
+}) {
+  const raw = (await searchParams).category;
+  const category = getCategory(Array.isArray(raw) ? raw[0] : raw)?.slug;
   const [entries, author] = await Promise.all([listEntries(), currentAuthor()]);
   return (
     <JournalShell
       kicker="journal"
       title="Journal"
       lede="Entries from the people building Obsidura, newest first."
+      wide
       actions={
         author ? (
           <Link href="/journal/new" className={journalButtonClass}>
@@ -25,8 +33,7 @@ export default async function JournalPage() {
         ) : null
       }
     >
-      <AuthorFilter />
-      <EntryList entries={entries} />
+      <JournalBoard entries={entries} category={category} />
     </JournalShell>
   );
 }

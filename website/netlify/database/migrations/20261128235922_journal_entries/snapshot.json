@@ -1,7 +1,7 @@
 {
   "version": "8",
   "dialect": "postgres",
-  "id": "4b6ad833-8832-47ac-a499-562b636f59b1",
+  "id": "15ddfb15-6fef-4109-866b-9b9aa14229a1",
   "prevIds": [
     "ce9c0ab5-1e53-454e-b3a8-38d118761d68"
   ],
@@ -726,6 +726,19 @@
       "table": "journal_entries"
     },
     {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'notes'",
+      "generated": null,
+      "identity": null,
+      "name": "category",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "journal_entries"
+    },
+    {
       "type": "timestamp with time zone",
       "typeSchema": null,
       "notNull": true,
@@ -1398,6 +1411,27 @@
       "method": "btree",
       "concurrently": false,
       "name": "journal_entries_published_at_idx",
+      "entityType": "indexes",
+      "schema": "public",
+      "table": "journal_entries"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "category",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "name": "journal_entries_category_idx",
       "entityType": "indexes",
       "schema": "public",
       "table": "journal_entries"

@@ -15,6 +15,7 @@ export type JournalEntry = {
   slug: string;
   title: string;
   body: string;
+  category: string;
   publishedAt: Date;
   updatedAt: Date;
 };
@@ -25,6 +26,7 @@ const columns = {
   slug: journalEntries.slug,
   title: journalEntries.title,
   body: journalEntries.body,
+  category: journalEntries.category,
   publishedAt: journalEntries.publishedAt,
   updatedAt: journalEntries.updatedAt,
 };
@@ -33,19 +35,22 @@ const columns = {
 function devSample(): JournalEntry[] {
   const now = Date.now();
   const day = 24 * 60 * 60 * 1000;
-  const sample = (author: string, slug: string, title: string, daysAgo: number, body: string): JournalEntry => ({
+  const sample = (author: string, slug: string, title: string, daysAgo: number, body: string, category: string): JournalEntry => ({
     id: `${author}-${slug}`,
     author,
     slug,
     title,
     body,
+    category,
     publishedAt: new Date(now - daysAgo * day),
     updatedAt: new Date(now - daysAgo * day),
   });
   return [
-    sample(AUTHORS[2].slug, "sample-entry", "A sample entry", 0, "This is sample text shown only in local development.\n\nReal entries come from the database."),
-    sample(AUTHORS[0].slug, "another-sample", "Another sample entry", 2, "Sample text for layout checks."),
-    sample(AUTHORS[1].slug, "third-sample", "A third sample entry", 9, "More sample text."),
+    sample(AUTHORS[2].slug, "sample-entry", "A sample entry", 0, "This is sample text shown only in local development.\n\nReal entries come from the database.", "product"),
+    sample(AUTHORS[0].slug, "another-sample", "Another sample entry", 2, "Sample text for layout checks.", "company"),
+    sample(AUTHORS[1].slug, "third-sample", "A third sample entry", 9, "More sample text.", "engineering"),
+    sample(AUTHORS[2].slug, "fourth-sample", "A fourth sample entry", 9, "Two entries on one day.", "notes"),
+    sample(AUTHORS[0].slug, "fifth-sample", "An older sample entry", 40, "From last month.", "company"),
   ];
 }
 

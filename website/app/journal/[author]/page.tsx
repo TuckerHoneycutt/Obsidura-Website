@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AuthorFilter, EntryList, JournalShell, journalButtonClass } from "@/components/journal/parts";
+import { JournalBoard, JournalShell, journalButtonClass } from "@/components/journal/parts";
+import { getCategory } from "@/lib/journal/categories";
 import { authorLabel, getAuthor } from "@/lib/journal/authors";
 import { listEntries } from "@/lib/journal/data";
 import { currentAuthor } from "@/lib/journal/owners";
@@ -16,8 +17,16 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 }
 
 /** One author's section: their entries, newest first. */
-export default async function AuthorJournalPage({ params }: { params: Params }) {
+export default async function AuthorJournalPage({
+  params,
+  searchParams,
+}: {
+  params: Params;
+  searchParams: Promise<{ category?: string | string[] }>;
+}) {
   const author = getAuthor((await params).author);
+  const raw = (await searchParams).category;
+  const category = getCategory(Array.isArray(raw) ? raw[0] : raw)?.slug;
   if (!author) notFound();
   const [entries, viewer] = await Promise.all([listEntries(author.slug), currentAuthor()]);
   return (
@@ -31,6 +40,7 @@ export default async function AuthorJournalPage({ params }: { params: Params }) 
         </>
       }
       title={authorLabel(author)}
+      wide
       actions={
         viewer?.slug === author.slug ? (
           <Link href="/journal/new" className={journalButtonClass}>
@@ -39,8 +49,7 @@ export default async function AuthorJournalPage({ params }: { params: Params }) 
         ) : null
       }
     >
-      <AuthorFilter current={author.slug} />
-      <EntryList entries={entries} showAuthor={false} />
+      <JournalBoard entries={entries} author={author.slug} category={category} />
     </JournalShell>
   );
 }
