@@ -10,12 +10,12 @@ const FILE_URL = String.raw`/api/archive/files/[a-f0-9]{16}/[\w.-]+`;
 const PICTURE = new RegExp(String.raw`^!\[([^\]]*)\]\((${FILE_URL})\)$`);
 const DOWNLOAD = new RegExp(String.raw`^\[([^\]]+)\]\((${FILE_URL})\)$`);
 
-type Block =
+export type Block =
   | { kind: "text"; text: string }
   | { kind: "picture"; label: string; url: string }
   | { kind: "file"; label: string; url: string };
 
-function blocks(body: string): Block[] {
+export function blocks(body: string): Block[] {
   return paragraphs(body).map((para) => {
     const line = para.trim();
     const picture = PICTURE.exec(line);
@@ -24,11 +24,6 @@ function blocks(body: string): Block[] {
     if (file) return { kind: "file", label: file[1].trim(), url: file[2] };
     return { kind: "text", text: para };
   });
-}
-
-/** Every picture in the text, in order: the editor's thumbnails. */
-export function pictures(body: string): { label: string; url: string }[] {
-  return blocks(body).flatMap((b) => (b.kind === "picture" ? [b] : []));
 }
 
 /** The entry's first picture, for its preview in the list. */
