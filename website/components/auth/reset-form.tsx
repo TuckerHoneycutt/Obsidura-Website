@@ -12,19 +12,20 @@ import { AuthCard, cardLinkClass } from "./auth-card";
 import { CodeField } from "./code-field";
 import { Field } from "./field";
 import { FormMessage, SubmitButton } from "./form-parts";
+import { withNext } from "./next-path";
 import { fieldError, formError, useAuthAction } from "./use-auth-action";
 import { useTurnstileToken } from "./use-turnstile-token";
 
-const backToLogin = (
+const backToLogin = (next: string) => (
   <>
     Remembered it?{" "}
-    <Link href="/login" className={cardLinkClass}>
+    <Link href={withNext("/login", next)} className={cardLinkClass}>
       Log in
     </Link>
   </>
 );
 
-export function ResetForm() {
+export function ResetForm({ next }: { next: string }) {
   const turnstile = useTurnstileToken();
   const request = useAuthAction(requestResetAction, {}, turnstile.attach);
   const [leftStep, setLeftStep] = useState<AuthFormState | null>(null);
@@ -34,6 +35,7 @@ export function ResetForm() {
     return (
       <NewPasswordStep
         email={state.email}
+        next={next}
         notice={state.notice}
         onBack={() => setLeftStep(state)}
       />
@@ -47,7 +49,7 @@ export function ResetForm() {
       kicker="Password reset"
       title="Reset your password"
       description={<p>Enter your account email and we&apos;ll send you a code.</p>}
-      footer={backToLogin}
+      footer={backToLogin(next)}
     >
       <form
         action={request.formAction}
@@ -76,10 +78,12 @@ export function ResetForm() {
 
 function NewPasswordStep({
   email,
+  next,
   notice,
   onBack,
 }: {
   email: string;
+  next: string;
   notice?: string;
   onBack: () => void;
 }) {
@@ -115,6 +119,7 @@ function NewPasswordStep({
     >
       <form action={formAction} onSubmit={onSubmit} className="flex flex-col gap-5">
         <input type="hidden" name="email" value={email} />
+        <input type="hidden" name="next" value={next} />
         {topError ? (
           <FormMessage tone="error">{topError}</FormMessage>
         ) : notice ? (

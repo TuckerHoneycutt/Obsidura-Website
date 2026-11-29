@@ -73,6 +73,9 @@ const nextConfig: NextConfig = {
   // Old paths keep resolving so anything already linked or indexed lands on
   // the page that replaced it.
   async redirects() {
+    // The marketing site's own old paths only: these run before the proxy, so without the host condition
+    // archive.obsidura.com/about would be sent to /contact like the site's old about page.
+    const notArchive = [{ type: "host" as const, value: "archive\\..*" }];
     return [
       // /platform was split into the chapter pages; workflows is the part
       // that carried most of it.
@@ -112,7 +115,7 @@ const nextConfig: NextConfig = {
         destination: "/contact",
         permanent: false,
       },
-    ];
+    ].map((rule) => ({ ...rule, missing: notArchive }));
   },
 };
 

@@ -245,3 +245,44 @@ export const stripeEvents = pgTable("stripe_events", {
   type: text("type").notNull(),
   receivedAt: timestamp("received_at", { withTimezone: true }).notNull().defaultNow(),
 });
+
+/**
+ * Archive entries (archive.obsidura.com). Each belongs to one of the fixed authors in lib/archive/authors.ts
+ * (`author` is that slug); only the signed-in owner mapped to the author may write or edit it. Everyone else reads.
+ */
+export const archiveEntries = pgTable(
+  "archive_entries",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    // Given on publishing, in order (1, 2, 3…), and never reused: the entry's address is its number.
+    number: integer("number").notNull().generatedAlwaysAsIdentity(),
+    author: text("author").notNull(),
+    title: text("title").notNull(),
+    // Plain text; blank lines separate paragraphs.
+    body: text("body").notNull(),
+    publishedAt: timestamp("published_at", { withTimezone: true }).notNull().defaultNow(),
+    createdByUserId: uuid("created_by_user_id").references(() => users.id, { onDelete: "set null" }),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    uniqueIndex("archive_entries_number_key").on(t.number),
+    index("archive_entries_author_idx").on(t.author),
+    check("archive_entries_number_positive", sql`${t.number} > 0`),
+  ],
+);
+
+/** People who asked to receive new archive entries by email ("Receive new entries." in the sidebar). */
+export const archiveSubscribers = pgTable(
+  "archive_subscribers",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    // Normalized (lib/db/email.ts), so one address can't subscribe twice in different cases.
+    email: email("email"),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    uniqueIndex("archive_subscribers_email_key").on(t.email),
+    check("archive_subscribers_email_normalized", sql`${t.email} = lower(btrim(${t.email}))`),
+  ],
+);

@@ -64,7 +64,7 @@ export function LoginForm({ next }: { next: string }) {
           required
           aside={
             <Link
-              href="/reset-password"
+              href={withNext("/reset-password", next)}
               className="text-[13px] text-ink-mute transition-colors hover:text-ink"
             >
               Forgot password?

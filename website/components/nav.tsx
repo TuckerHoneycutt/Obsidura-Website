@@ -115,10 +115,10 @@ export function Nav() {
       {/* From lg the side columns share the leftover space equally, so the
           centered link column lands on the true center of the bar rather
           than the center of whatever the logo left over. */}
-      <nav className="mx-auto grid max-w-6xl grid-cols-[1fr_auto] items-center gap-6 px-6 py-4 md:pt-7 sm:grid-cols-[auto_1fr_auto] lg:grid-cols-[1fr_auto_1fr]">
+      <nav className="mx-auto grid max-w-6xl grid-cols-[1fr_auto] items-center gap-6 px-6 py-4 max-sm:pr-[6.75rem] max-[1400px]:pr-[8.5rem] md:pt-7 sm:grid-cols-[auto_1fr_auto] lg:grid-cols-[1fr_auto_1fr]">
         <Link href="/" className="group flex w-max items-center gap-1.5">
           <LogoMark size={26} />
-          <span className="font-display text-xl leading-none font-medium tracking-[0.3em] uppercase">
+          <span className="font-display text-xl leading-none font-medium tracking-[0.3em] uppercase max-sm:text-lg max-sm:tracking-[0.2em]">
             Obsidura
           </span>
         </Link>
@@ -179,6 +179,22 @@ export function Nav() {
           </button>
         </div>
       </nav>
+
+      {/* Archive sits apart from the centered content: pinned just inside the bar's right edge, clear of the
+          viewport frame's line (12px in from md up). Same height and optical nudge as the row it lines up with.
+          A plain link: the archive is its own site (archive.obsidura.com; obsidura.com/archive redirects there). */}
+      <div className="pointer-events-none absolute top-0 right-0 flex h-16 items-center pr-5 md:h-[4.8125rem] md:pt-3 md:pr-9">
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- a full load: on obsidura.com it redirects off-site */}
+        <a
+          href="/archive"
+          className={cn(
+            barLinkClass,
+            "pointer-events-auto translate-y-[2px] whitespace-nowrap text-ink-mute max-sm:text-[11px] max-sm:tracking-[0.16em]"
+          )}
+        >
+          Archive
+        </a>
+      </div>
 
       <AnimatePresence>
         {open && (
