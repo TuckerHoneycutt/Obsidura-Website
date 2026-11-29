@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://archive.obsidura.com"),
-  title: { default: "Obsidura Archive", template: "%s — Obsidura Archive" },
+  title: { default: "Archive", template: "%s — Archive" },
   description: "Writings from Obsidura, numbered in the order they were published.",
-  openGraph: { siteName: "Obsidura Archive", type: "website" },
+  openGraph: { siteName: "Archive", type: "website" },
 };
 
 /** The archive's own frame: black, white type, nothing from the marketing site around it. */

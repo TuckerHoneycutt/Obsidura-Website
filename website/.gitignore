@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local stand-in for Netlify Blobs (archive attachments in development)
+/.uploads

@@ -14,12 +14,11 @@ export const labelClass = "text-[11px] leading-none tracking-[1.7px] text-[#999]
 
 export type ArchiveSection = "all" | Author["slug"] | "index" | "about" | "new" | null;
 
-/** OBSIDURA / ARCHIVE, linking home. */
+/** ARCHIVE, top left, linking home. */
 export function Brand({ base }: { base: string }) {
   return (
-    <Link href={archivePath(base)} className="block w-max">
-      <span className="block text-[25px] leading-none font-medium tracking-[2.5px] text-white">OBSIDURA</span>
-      <span className="mt-[10px] block text-[13px] leading-none tracking-[4px] text-[#AAA]">ARCHIVE</span>
+    <Link href={archivePath(base)} className="block w-max text-[13px] leading-none tracking-[4px] text-[#AAA] transition-colors hover:text-white">
+      ARCHIVE
     </Link>
   );
 }
@@ -124,7 +123,7 @@ export function ArchiveShell({
         </div>
       </aside>
 
-      <main id="content" tabIndex={-1} className="mt-[50px] min-w-0 outline-none min-[680px]:mt-[8px]">
+      <main id="content" tabIndex={-1} className="mt-[50px] min-w-0 outline-none min-[680px]:mt-[1px]">
         <div className="flex items-baseline justify-between gap-6">
           <h1 className={labelClass}>{label}</h1>
           {aside ? <p className={labelClass}>{aside}</p> : null}

@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 
 // Optimistic check only: no session cookie, no account page. The real check (is the session valid?) runs in
 // each page and Server Action through requireUser(), which the proxy doesn't cover.
-const SESSION_COOKIES = ["__Host-obsidura_session", "obsidura_session"];
+const SESSION_COOKIES = ["__Secure-obsidura_session", "__Host-obsidura_session", "obsidura_session"];
 
 const ARCHIVE_HOST = "archive.obsidura.com";
 // The marketing site's own hosts: /archive there moves to the subdomain. Elsewhere (localhost, deploy previews)

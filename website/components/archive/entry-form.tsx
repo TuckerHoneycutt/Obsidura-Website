@@ -1,10 +1,32 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState } from "react";
+import { useActionState, useRef, useState } from "react";
 import type { EntryFormState } from "@/lib/archive/actions";
 
 const fieldClass = "w-full border-b border-[#555] bg-transparent text-white outline-none placeholder:text-[#777] focus:border-[#999]";
+const quietButton = "cursor-pointer text-[#999] underline-offset-[5px] decoration-1 hover:text-white hover:underline disabled:cursor-wait";
+
+// Same limit as the upload route (lib/archive/files.ts); photos above it, or wider than this, are shrunk first.
+const MAX_BYTES = 4_500_000;
+const MAX_SIDE = 2400;
+const RESIZABLE = new Set(["image/jpeg", "image/png", "image/webp"]);
+
+/** Large photos are scaled down in the browser (to WebP) so they upload quickly and fit the size limit. */
+async function shrink(file: File): Promise<File> {
+  if (!RESIZABLE.has(file.type)) return file;
+  const bitmap = await createImageBitmap(file).catch(() => null);
+  if (!bitmap) return file;
+  const scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height));
+  if (scale === 1 && file.size <= MAX_BYTES) return file;
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(bitmap.width * scale);
+  canvas.height = Math.round(bitmap.height * scale);
+  canvas.getContext("2d")?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/webp", 0.85));
+  if (!blob) return file;
+  return new File([blob], file.name.replace(/\.[^.]+$/, "") + ".webp", { type: "image/webp" });
+}
 
 /** Writing or editing an entry: a title and the text. Number, author and time are added on publishing. */
 export function EntryForm({
@@ -25,6 +47,52 @@ export function EntryForm({
   note: string;
 }) {
   const [state, formAction, pending] = useActionState(action, initial);
+  const bodyRef = useRef<HTMLTextAreaElement>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [uploading, setUploading] = useState<string | null>(null);
+  const [uploadError, setUploadError] = useState<string | null>(null);
+
+  /** Puts a line into the text at the cursor, as its own paragraph. */
+  function insertBlock(line: string) {
+    const el = bodyRef.current;
+    if (!el) return;
+    const at = el.selectionStart ?? el.value.length;
+    const before = el.value.slice(0, at).replace(/\s*$/, "");
+    const after = el.value.slice(at).replace(/^\s*/, "");
+    const head = before ? `${before}\n\n` : "";
+    el.value = `${head}${line}${after ? `\n\n${after}` : "\n\n"}`;
+    const cursor = head.length + line.length + 2;
+    el.focus();
+    el.setSelectionRange(cursor, cursor);
+  }
+
+  async function attach(files: FileList | null) {
+    if (!files?.length) return;
+    setUploadError(null);
+    for (const original of Array.from(files)) {
+      setUploading(original.name);
+      try {
+        const file = await shrink(original);
+        const body = new FormData();
+        body.set("file", file);
+        const response = await fetch("/api/archive/upload", { method: "POST", body });
+        const result = (await response.json().catch(() => ({}))) as { url?: string; name?: string; image?: boolean; error?: string };
+        if (!response.ok || !result.url) {
+          setUploadError(result.error ?? `Couldn't attach ${original.name}. Try again.`);
+          break;
+        }
+        // Pictures: the text in brackets is the caption (and the description for screen readers).
+        const label = original.name.replace(/\.[^.]+$/, "").replace(/[[\]]/g, "");
+        insertBlock(result.image ? `![${label}](${result.url})` : `[${original.name.replace(/[[\]]/g, "")}](${result.url})`);
+      } catch {
+        setUploadError(`Couldn't attach ${original.name}. Check the connection and try again.`);
+        break;
+      }
+    }
+    setUploading(null);
+    if (fileRef.current) fileRef.current.value = "";
+  }
+
   return (
     <form action={formAction} className="max-w-[620px]">
       {number ? <input type="hidden" name="number" value={number} /> : null}
@@ -44,6 +112,7 @@ export function EntryForm({
         Entry
       </label>
       <textarea
+        ref={bodyRef}
         id="entry-body"
         name="body"
         required
@@ -52,6 +121,20 @@ export function EntryForm({
         placeholder="Write the entry. Leave a blank line between paragraphs."
         className={`${fieldClass} mt-[30px] min-h-[18rem] resize-y py-[6px] text-[18px] leading-[1.5]`}
       />
+
+      <div className="mt-[14px] flex flex-wrap items-baseline gap-x-[14px] gap-y-2 text-[14px]">
+        <button type="button" onClick={() => fileRef.current?.click()} disabled={!!uploading} className={quietButton}>
+          {uploading ? `Attaching ${uploading}…` : "Attach image or file"}
+        </button>
+        <span className="text-[#777]">Images appear in the entry; other files are offered as downloads. Up to 4.5 MB each.</span>
+        <input ref={fileRef} type="file" multiple className="hidden" onChange={(e) => attach(e.target.files)} />
+      </div>
+      {uploadError ? (
+        <p aria-live="polite" className="mt-[10px] text-[14px] text-white">
+          {uploadError}
+        </p>
+      ) : null}
+
       <p className="mt-[14px] text-[14px] text-[#AAA]">{note}</p>
       {state.error ? (
         <p aria-live="polite" className="mt-[14px] text-[14px] text-white">
@@ -61,7 +144,7 @@ export function EntryForm({
       <div className="mt-[30px] flex items-baseline gap-[28px] text-[17px]">
         <button
           type="submit"
-          disabled={pending}
+          disabled={pending || !!uploading}
           className="cursor-pointer text-white underline-offset-[5px] decoration-1 hover:underline disabled:cursor-wait disabled:text-[#999]"
         >
           {pending ? pendingLabel : submitLabel}

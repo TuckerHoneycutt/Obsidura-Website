@@ -65,8 +65,16 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        source: "/(.*)",
+        // Everything but uploaded archive files, which get a stricter policy of their own below.
+        source: "/((?!api/archive/files/).*)",
         headers: securityHeaders,
+      },
+      {
+        // Archive uploads: whatever was uploaded can't run as a page here (sandboxed, nothing allowed).
+        source: "/api/archive/files/:path*",
+        headers: securityHeaders.map((h) =>
+          h.key === "Content-Security-Policy" ? { key: h.key, value: "default-src 'none'; sandbox" } : h
+        ),
       },
     ];
   },

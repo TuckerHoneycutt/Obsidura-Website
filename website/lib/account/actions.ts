@@ -1,10 +1,9 @@
 "use server";
 
 import { eq } from "drizzle-orm";
-import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
-import { destroyAllSessions, requireUser, SESSION_COOKIE } from "@/lib/auth/session";
+import { clearSessionCookies, destroyAllSessions, requireUser } from "@/lib/auth/session";
 import { isTestUser } from "@/lib/auth/test-account";
 import { db, schema } from "@/lib/db";
 
@@ -29,6 +28,6 @@ export async function updateNameAction(form: FormData): Promise<void> {
 export async function signOutEverywhereAction(): Promise<void> {
   const user = await requireUser(SETTINGS);
   if (!isTestUser(user)) await destroyAllSessions(user.id);
-  (await cookies()).delete(SESSION_COOKIE);
+  await clearSessionCookies();
   redirect("/login?notice=signed-out-everywhere");
 }
