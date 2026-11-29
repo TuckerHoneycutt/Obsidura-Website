@@ -195,15 +195,17 @@ function CreatorTabs({ current, category }: { current?: string; category?: strin
     AUTHORS.map((a) => ({ href: `/journal/${a.slug}${q}`, label: authorLabel(a), active: current === a.slug })),
   );
   return (
-    <nav aria-label="Creators" className="flex flex-wrap gap-x-8 border-b border-rule">
+    // Phones: a 2×2 grid, each tab with its own rule, so all four fit without wrapping or scrolling.
+    // Wider: one row on a shared rule.
+    <nav aria-label="Creators" className="grid grid-cols-2 gap-x-6 sm:flex sm:gap-x-8 sm:border-b sm:border-rule">
       {items.map((item) => (
         <Link
           key={item.label}
           href={item.href}
           aria-current={item.active ? "page" : undefined}
           className={cn(
-            "kicker -mb-px shrink-0 border-b py-3 whitespace-nowrap transition-colors hover:text-ink",
-            item.active ? "border-accent !text-ink" : "border-transparent"
+            "kicker shrink-0 border-b py-3 whitespace-nowrap transition-colors hover:text-ink max-sm:text-[10px] max-sm:tracking-[0.18em] sm:-mb-px",
+            item.active ? "border-accent !text-ink" : "border-rule sm:border-transparent"
           )}
         >
           {item.label}
