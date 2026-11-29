@@ -96,7 +96,7 @@ export function ArchiveShell({
   base: string;
   active: ArchiveSection;
   owner: boolean;
-  label: ReactNode;
+  label?: ReactNode;
   aside?: ReactNode;
   children: ReactNode;
 }) {
@@ -117,11 +117,13 @@ export function ArchiveShell({
       </aside>
 
       <main id="content" tabIndex={-1} className="mt-[50px] min-w-0 outline-none min-[680px]:mt-[1px]">
-        <div className="flex items-baseline justify-between gap-6">
-          <h1 className={labelClass}>{label}</h1>
-          {aside ? <p className={labelClass}>{aside}</p> : null}
-        </div>
-        <div className="mt-[44px]">{children}</div>
+        {label || aside ? (
+          <div className="mb-[44px] flex items-baseline justify-between gap-6">
+            {label ? <h1 className={labelClass}>{label}</h1> : <span />}
+            {aside ? <p className={labelClass}>{aside}</p> : null}
+          </div>
+        ) : null}
+        <div>{children}</div>
       </main>
 
       <div className="mt-[70px] border-t border-[#292929] pt-[30px] min-[680px]:hidden">
