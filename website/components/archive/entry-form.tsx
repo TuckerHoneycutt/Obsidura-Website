@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useActionState, useRef, useState } from "react";
-import { EntryBody } from "@/components/archive/body";
+import { EntryBody, pictures } from "@/components/archive/body";
 import type { EntryFormState } from "@/lib/archive/actions";
 import { cn } from "@/lib/utils";
 
@@ -57,6 +57,9 @@ export function EntryForm({
   const [uploadError, setUploadError] = useState<string | null>(null);
   // Preview shows the entry as readers will see it, pictures and all. The fields stay in the form underneath.
   const [preview, setPreview] = useState<{ title: string; body: string } | null>(null);
+  // The text as typed, so the pictures in it can be shown as thumbnails under the box.
+  const [draft, setDraft] = useState(initial.body);
+  const attached = pictures(draft);
   const titleRef = useRef<HTMLInputElement>(null);
 
   function showPreview() {
@@ -75,6 +78,7 @@ export function EntryForm({
     const cursor = head.length + line.length + 2;
     el.focus();
     el.setSelectionRange(cursor, cursor);
+    setDraft(el.value);
   }
 
   async function attach(files: FileList | null) {
@@ -155,6 +159,7 @@ export function EntryForm({
         required
         rows={16}
         defaultValue={state.body}
+        onInput={(e) => setDraft(e.currentTarget.value)}
         placeholder="Write the entry. Leave a blank line between paragraphs."
         className={`${fieldClass} mt-[30px] min-h-[18rem] resize-y py-[6px] text-[18px] leading-[1.5]`}
       />
@@ -167,6 +172,18 @@ export function EntryForm({
         <input ref={fileRef} type="file" multiple className="hidden" onChange={(e) => attach(e.target.files)} />
       </div>
       </div>
+      {/* The pictures in the text, as they'll look: removing the line removes the thumbnail. */}
+      {attached.length ? (
+        <ul aria-label="Attached pictures" className="mt-[18px] flex flex-wrap gap-[12px]">
+          {attached.map((p) => (
+            <li key={p.url} className="w-[132px]">
+              {/* eslint-disable-next-line @next/next/no-img-element -- the author's own upload */}
+              <img src={p.url} alt={p.label} className="aspect-[3/2] w-full border border-[#292929] object-cover" />
+              <p className="mt-[6px] truncate text-[12px] text-[#888]">{p.label || "No caption"}</p>
+            </li>
+          ))}
+        </ul>
+      ) : null}
       {uploadError ? (
         <p aria-live="polite" className="mt-[10px] text-[14px] text-white">
           {uploadError}

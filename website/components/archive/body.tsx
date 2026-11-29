@@ -26,6 +26,11 @@ function blocks(body: string): Block[] {
   });
 }
 
+/** Every picture in the text, in order: the editor's thumbnails. */
+export function pictures(body: string): { label: string; url: string }[] {
+  return blocks(body).flatMap((b) => (b.kind === "picture" ? [b] : []));
+}
+
 /** The entry's first picture, for its preview in the list. */
 export function firstPicture(body: string): { label: string; url: string } | null {
   for (const b of blocks(body)) if (b.kind === "picture") return b;
