@@ -183,21 +183,20 @@ export function Nav() {
         </div>
       </nav>
 
-      {/* Journal sits apart from the centered content: pinned just inside the bar's right edge, clear of the
-          viewport frame's line (12px in from md up). Same height and optical nudge as the row it lines up with. */}
+      {/* Archive sits apart from the centered content: pinned just inside the bar's right edge, clear of the
+          viewport frame's line (12px in from md up). Same height and optical nudge as the row it lines up with.
+          A plain link: the archive is its own site (archive.obsidura.com; obsidura.com/archive redirects there). */}
       <div className="pointer-events-none absolute top-0 right-0 flex h-16 items-center pr-5 md:h-[4.8125rem] md:pt-3 md:pr-9">
-        <Link
-          href="/journal"
-          transitionTypes={["nav-forward"]}
-          aria-current={pathname.startsWith("/journal") ? "page" : undefined}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- a full load: on obsidura.com it redirects off-site */}
+        <a
+          href="/archive"
           className={cn(
             barLinkClass,
-            "pointer-events-auto translate-y-[2px] whitespace-nowrap max-sm:text-[11px] max-sm:tracking-[0.16em]",
-            pathname.startsWith("/journal") ? "text-ink" : "text-ink-mute"
+            "pointer-events-auto translate-y-[2px] whitespace-nowrap text-ink-mute max-sm:text-[11px] max-sm:tracking-[0.16em]"
           )}
         >
-          Journal
-        </Link>
+          Archive
+        </a>
       </div>
 
       <AnimatePresence>

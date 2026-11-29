@@ -10,7 +10,8 @@
     "clean": "rm -rf .next tsconfig.tsbuildinfo",
     "clean:full": "rm -rf .next tsconfig.tsbuildinfo node_modules && npm ci",
     "db:generate": "drizzle-kit generate",
-    "db:studio": "drizzle-kit studio"
+    "db:studio": "drizzle-kit studio",
+    "db:local": "tsx scripts/local-db.ts"
   },
   "dependencies": {
     "@netlify/database": "^1.1.0",
@@ -43,6 +44,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.2.12",
     "tailwindcss": "^4",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   }
 }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SiteLayout from "./(site)/layout";
 import { TextHoverEffect } from "@/components/ui/text-hover-effect";
 
 /**
@@ -7,8 +8,10 @@ import { TextHoverEffect } from "@/components/ui/text-hover-effect";
  * line, then the way back in. No reveals and nothing fetched; the one
  * flourish is the outlined numerals, which need no data to draw.
  */
+// Unmatched addresses render here, outside the (site) group, so the site's frame is wrapped in by hand.
 export default function NotFound() {
   return (
+    <SiteLayout>
     <main id="content" tabIndex={-1} className="flex-1">
       <section className="relative">
         <div className="mx-auto max-w-3xl px-5 pt-16 pb-20 lg:pt-24 lg:pb-28">
@@ -58,5 +61,6 @@ export default function NotFound() {
         </div>
       </section>
     </main>
+    </SiteLayout>
   );
 }

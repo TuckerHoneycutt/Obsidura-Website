@@ -208,7 +208,7 @@ export async function completeResetAction(_prev: AuthFormState, form: FormData):
   }
   if ("userId" in result) {
     await createSession(result.userId, userAgent);
-    redirect("/account");
+    redirect(safeNext(field(form, "next")));
   }
   return { step: "reset", email };
 }

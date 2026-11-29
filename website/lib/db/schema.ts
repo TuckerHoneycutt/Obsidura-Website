@@ -247,30 +247,42 @@ export const stripeEvents = pgTable("stripe_events", {
 });
 
 /**
- * Journal entries (/journal). Each belongs to one of the fixed authors in lib/journal/authors.ts (`author` is
- * that slug); only the signed-in owner mapped to the author may write or edit it. Everyone else reads.
+ * Archive entries (archive.obsidura.com). Each belongs to one of the fixed authors in lib/archive/authors.ts
+ * (`author` is that slug); only the signed-in owner mapped to the author may write or edit it. Everyone else reads.
  */
-export const journalEntries = pgTable(
-  "journal_entries",
+export const archiveEntries = pgTable(
+  "archive_entries",
   {
     id: uuid("id").primaryKey().defaultRandom(),
+    // Given on publishing, in order (1, 2, 3…), and never reused: the entry's address is its number.
+    number: integer("number").notNull().generatedAlwaysAsIdentity(),
     author: text("author").notNull(),
-    // URL part, unique per author: /journal/<author>/<slug>.
-    slug: text("slug").notNull(),
     title: text("title").notNull(),
     // Plain text; blank lines separate paragraphs.
     body: text("body").notNull(),
-    // One of the slugs in lib/journal/categories.ts.
-    category: text("category").notNull().default("notes"),
     publishedAt: timestamp("published_at", { withTimezone: true }).notNull().defaultNow(),
     createdByUserId: uuid("created_by_user_id").references(() => users.id, { onDelete: "set null" }),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
   },
   (t) => [
-    uniqueIndex("journal_entries_author_slug_key").on(t.author, t.slug),
-    index("journal_entries_published_at_idx").on(t.publishedAt),
-    index("journal_entries_category_idx").on(t.category),
-    check("journal_entries_slug_format", sql`${t.slug} ~ '^[a-z0-9]+(-[a-z0-9]+)*$'`),
+    uniqueIndex("archive_entries_number_key").on(t.number),
+    index("archive_entries_author_idx").on(t.author),
+    check("archive_entries_number_positive", sql`${t.number} > 0`),
+  ],
+);
+
+/** People who asked to receive new archive entries by email ("Receive new entries." in the sidebar). */
+export const archiveSubscribers = pgTable(
+  "archive_subscribers",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    // Normalized (lib/db/email.ts), so one address can't subscribe twice in different cases.
+    email: email("email"),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    uniqueIndex("archive_subscribers_email_key").on(t.email),
+    check("archive_subscribers_email_normalized", sql`${t.email} = lower(btrim(${t.email}))`),
   ],
 );
