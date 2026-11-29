@@ -63,12 +63,14 @@ function ArchiveNav({ base, active, owner }: { base: string; active: ArchiveSect
   );
 }
 
-/** Obsidura, the year in numerals, and the authors' way in (or out). */
+/** What the archive is, Obsidura, the year in numerals, and the authors' way in (or out). */
 function Colophon({ base, owner }: { base: string; owner: boolean }) {
   const quiet = cn(hoverLine, "cursor-pointer text-[#888] hover:text-white");
   return (
     <div className="text-[12px] leading-[2] text-[#888]">
       <p>
+        A collection of writings
+        <br />
         Obsidura
         <br />© {roman(new Date().getFullYear())}
       </p>
