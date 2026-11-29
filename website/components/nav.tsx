@@ -10,14 +10,11 @@ import { logOutAction } from "@/lib/auth/actions";
 import { BOOKING_URL } from "@/lib/booking";
 import { cn } from "@/lib/utils";
 
-// The panel lists every other page the site has, plus the booking link.
-// Contact is absent because the panel closes on it as its own CTA below.
+// The panel holds the bar's own links, in the bar's order, and nothing else. The other pages are in the footer.
 const PANEL_PAGES = [
+  { label: "Contact", href: "/contact" },
   { label: "Book a Demo", href: BOOKING_URL },
   { label: "Pricing", href: "/pricing" },
-  { label: "Security", href: "/security" },
-  { label: "FAQ", href: "/faq" },
-  { label: "Privacy", href: "/privacy" },
 ] as const;
 
 const barLinkClass =
@@ -212,7 +209,8 @@ export function Nav() {
                     </Link>
                   </li>
                 ))}
-                <li>
+                {/* The bar shows Log in / Account from sm up; below that it lives here. */}
+                <li className="sm:hidden">
                   <Link
                     href={account.href}
                     onClick={close}
@@ -234,14 +232,6 @@ export function Nav() {
                   </li>
                 ) : null}
               </ul>
-
-              <Link
-                href="/contact"
-                onClick={close}
-                className="kicker mt-5 block bg-accent px-5 py-3.5 text-center !text-paper"
-              >
-                Contact
-              </Link>
             </div>
           </motion.div>
         )}
