@@ -63,24 +63,20 @@ function ArchiveNav({ base, active, owner }: { base: string; active: ArchiveSect
   );
 }
 
-/** Obsidura, the year in numerals, and the authors' way in (or out). */
-function Colophon({ base, owner }: { base: string; owner: boolean }) {
+/** Obsidura, the year in numerals, and Sign out for a signed-in author. */
+function Colophon({ owner }: { owner: boolean }) {
   const quiet = cn(hoverLine, "cursor-pointer text-[#888] hover:text-white");
   return (
     <div className="text-[12px] leading-[2] text-[#888]">
       <p>Obsidura © {roman(new Date().getFullYear())}</p>
+      {/* Authors sign in on obsidura.com (the login is shared), so there's only a way out here. */}
       {owner ? (
         <form action={logOutAction} className="mt-[10px]">
           <button type="submit" className={quiet}>
             Sign out
           </button>
         </form>
-      ) : (
-        // For the authors: signing in leads straight to a new entry.
-        <Link href={`/login?next=${encodeURIComponent(archivePath(base, "/new"))}`} className={cn(quiet, "mt-[10px] block w-max")}>
-          Sign in
-        </Link>
-      )}
+      ) : null}
     </div>
   );
 }
@@ -115,7 +111,7 @@ export function ArchiveShell({
         <div className="mt-auto hidden pt-12 min-[680px]:block">
           <Subscribe id="subscribe-side" />
           <div className="mt-[26px]">
-            <Colophon base={base} owner={owner} />
+            <Colophon owner={owner} />
           </div>
         </div>
       </aside>
@@ -131,7 +127,7 @@ export function ArchiveShell({
       <div className="mt-[70px] border-t border-[#292929] pt-[30px] min-[680px]:hidden">
         <Subscribe id="subscribe-foot" />
         <div className="mt-[26px]">
-          <Colophon base={base} owner={owner} />
+          <Colophon owner={owner} />
         </div>
       </div>
     </div>
