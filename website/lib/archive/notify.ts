@@ -40,7 +40,7 @@ export function newEntryEmail(entry: NewEntry, unsubscribeUrl: string) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#000000" style="background:#000000;">
 <tr><td align="center" style="padding:48px 24px 40px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
-<tr><td align="center" style="font-family:${serif};font-size:30px;line-height:1;letter-spacing:8px;color:#999999;padding:0 0 40px 8px;">ARCHIVE</td></tr>
+<tr><td align="center" style="font-family:${serif};font-size:13px;line-height:1;letter-spacing:8px;color:#999999;padding:0 0 40px 8px;">ARCHIVE</td></tr>
 <tr><td align="center" style="font-family:${serif};font-size:13px;line-height:1;letter-spacing:3px;color:#999999;padding:0 0 22px 3px;">NEW ENTRY &mdash; ${number}</td></tr>
 <tr><td align="center" style="font-family:${serif};font-size:40px;line-height:1.1;color:#FFFFFF;padding:0 0 18px;">${escape(entry.title)}</td></tr>
 <tr><td align="center" style="font-family:${serif};font-size:18px;line-height:1.4;color:#AAAAAA;padding:0 0 36px;">${escape(byline)}</td></tr>
