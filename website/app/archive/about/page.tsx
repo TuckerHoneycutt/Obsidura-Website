@@ -11,7 +11,7 @@ export default async function AboutPage() {
     <ArchiveShell base={base} active="about" owner={!!owner} label="About">
       {/* The navigation's gray, like the line at the foot of the sidebar. */}
       <div className="flex max-w-[620px] flex-col gap-[1em] text-[18px] leading-[1.5] text-[#999]">
-        <p>A collection of writings</p>
+        <p>A collection of writings.</p>
       </div>
     </ArchiveShell>
   );
