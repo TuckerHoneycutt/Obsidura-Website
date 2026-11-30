@@ -31,12 +31,23 @@ export function EntryList({ entries, base, empty }: { entries: ArchiveEntry[]; b
         return (
           <li key={e.key} className="border-b border-[#292929] py-[25px] first:pt-0">
             <article>
-              <p className="text-[11px] leading-none tracking-[2px] text-[#888]">{formatNumber(e.number)}</p>
-              <h2 className="mt-[12px] text-[32px] leading-[1.05] text-white">
-                <Link href={href} className={hoverLine}>
-                  {e.title}
-                </Link>
-              </h2>
+              {/* Untitled entries: the number is the link. */}
+              <p className="text-[11px] leading-none tracking-[2px] text-[#888]">
+                {e.title ? (
+                  formatNumber(e.number)
+                ) : (
+                  <Link href={href} className={hoverLine}>
+                    {formatNumber(e.number)}
+                  </Link>
+                )}
+              </p>
+              {e.title ? (
+                <h2 className="mt-[12px] text-[32px] leading-[1.05] text-white">
+                  <Link href={href} className={hoverLine}>
+                    {e.title}
+                  </Link>
+                </h2>
+              ) : null}
               <div className="mt-[12px]">
                 <EntryByline entry={e} />
               </div>

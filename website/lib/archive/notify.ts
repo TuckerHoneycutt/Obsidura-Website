@@ -25,6 +25,8 @@ export function newEntryEmail(entry: NewEntry, unsubscribeUrl: string) {
   const number = formatNumber(entry.number);
   const byline = `${getAuthor(entry.author)?.label ?? "Obsidura"} — ${formatWhen(entry.publishedAt, ARCHIVE_TIME_ZONE, true)}`;
   const entryUrl = `${ARCHIVE_URL}/${number}`;
+  // Untitled entries go out as "New entry — 005".
+  const subject = entry.title || `New entry — ${number}`;
   const serif = "Georgia, 'Times New Roman', Times, serif";
 
   const html = `<!doctype html>
@@ -34,7 +36,7 @@ export function newEntryEmail(entry: NewEntry, unsubscribeUrl: string) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="supported-color-schemes" content="dark">
-<title>${escape(entry.title)}</title>
+<title>${escape(subject)}</title>
 </head>
 <body style="margin:0;padding:0;background:#000000;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#000000" style="background:#000000;">
@@ -42,7 +44,7 @@ export function newEntryEmail(entry: NewEntry, unsubscribeUrl: string) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
 <tr><td align="center" style="font-family:${serif};font-size:13px;line-height:1;letter-spacing:8px;color:#999999;padding:0 0 40px 8px;">ARCHIVE</td></tr>
 <tr><td align="center" style="font-family:${serif};font-size:13px;line-height:1;letter-spacing:3px;color:#999999;padding:0 0 22px 3px;">NEW ENTRY &mdash; ${number}</td></tr>
-<tr><td align="center" style="font-family:${serif};font-size:40px;line-height:1.1;color:#FFFFFF;padding:0 0 18px;">${escape(entry.title)}</td></tr>
+${entry.title ? `<tr><td align="center" style="font-family:${serif};font-size:40px;line-height:1.1;color:#FFFFFF;padding:0 0 18px;">${escape(entry.title)}</td></tr>` : ""}
 <tr><td align="center" style="font-family:${serif};font-size:18px;line-height:1.4;color:#AAAAAA;padding:0 0 36px;">${escape(byline)}</td></tr>
 <tr><td align="center" style="padding:0 0 44px;"><a href="${entryUrl}" style="font-family:${serif};font-size:20px;color:#FFFFFF;text-decoration:underline;text-underline-offset:5px;">Read entry</a></td></tr>
 <tr><td style="border-top:1px solid #292929;font-size:0;line-height:0;">&nbsp;</td></tr>
@@ -58,7 +60,7 @@ export function newEntryEmail(entry: NewEntry, unsubscribeUrl: string) {
     "",
     `NEW ENTRY — ${number}`,
     "",
-    entry.title,
+    ...(entry.title ? [entry.title] : []),
     byline,
     "",
     `Read entry: ${entryUrl}`,
@@ -67,7 +69,7 @@ export function newEntryEmail(entry: NewEntry, unsubscribeUrl: string) {
     `Unsubscribe: ${unsubscribeUrl}`,
   ].join("\n");
 
-  return { subject: entry.title, html, text };
+  return { subject, html, text };
 }
 
 export const unsubscribeUrl = (token: string) => `${ARCHIVE_URL}/unsubscribe?token=${token}`;

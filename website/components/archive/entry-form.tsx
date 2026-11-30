@@ -78,7 +78,7 @@ function fit(el: HTMLTextAreaElement | null) {
   el.style.height = `${el.scrollHeight}px`;
 }
 
-/** Writing or editing an entry: a title and the text. Number, author and time are added on publishing. */
+/** Writing or editing an entry: a title (optional) and the text. Number, author and time are added on publishing. */
 export function EntryForm({
   action,
   entryKey,
@@ -171,7 +171,7 @@ export function EntryForm({
         }
         insert(
           result.image
-            ? { kind: "picture", url: result.url, label: original.name.replace(/\.[^.]+$/, "") }
+            ? { kind: "picture", url: result.url, label: "" }
             : { kind: "file", url: result.url, label: original.name },
         );
       } catch {
@@ -202,8 +202,8 @@ export function EntryForm({
 
       {preview ? (
         <div className="min-h-[18rem]">
-          <h2 className="text-[32px] leading-[1.05] text-white">{title.trim() || "Untitled"}</h2>
-          <div className="mt-[30px] border-t border-[#292929] pt-[30px]">
+          {title.trim() ? <h2 className="mb-[30px] text-[32px] leading-[1.05] text-white">{title.trim()}</h2> : null}
+          <div className=" border-t border-[#292929] pt-[30px]">
             {body ? <EntryBody body={body} /> : <p className="text-[18px] text-[#777]">Nothing written yet.</p>}
           </div>
         </div>
@@ -217,11 +217,10 @@ export function EntryForm({
         <input
           id="entry-title"
           name="title"
-          required
           maxLength={200}
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          placeholder="Title"
+          placeholder="Title (optional)"
           className="w-full border-b border-[#555] bg-transparent pb-[10px] text-[32px] leading-[1.05] text-white outline-none placeholder:text-[#777] focus:border-[#999]"
         />
 

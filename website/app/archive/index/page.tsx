@@ -39,8 +39,8 @@ export default async function IndexPage() {
               <div role="row" key={e.key} className={cn(row, "items-baseline border-b border-[#292929] py-[18px] text-[16px]")}>
                 <span role="cell" className="text-[#888]">{formatNumber(e.number)}</span>
                 <span role="cell">
-                  <Link href={archivePath(base, `/${formatNumber(e.number)}`)} className={cn(hoverLine, "text-white")}>
-                    {e.title}
+                  <Link href={archivePath(base, `/${formatNumber(e.number)}`)} className={cn(hoverLine, e.title ? "text-white" : "text-[#888]")}>
+                    {e.title || "Untitled"}
                   </Link>
                   {/* Phones: author and date under the title, where the columns don't fit. */}
                   <span className="mt-1 block text-[14px] text-[#AAA] sm:hidden">

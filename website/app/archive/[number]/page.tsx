@@ -20,7 +20,7 @@ async function load(params: Params) {
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const entry = await load(params);
   return entry
-    ? { title: `${formatNumber(entry.number)} · ${entry.title}`, alternates: { canonical: `/${formatNumber(entry.number)}` } }
+    ? { title: entry.title ? `${formatNumber(entry.number)} · ${entry.title}` : formatNumber(entry.number), alternates: { canonical: `/${formatNumber(entry.number)}` } }
     : {};
 }
 
@@ -51,7 +51,7 @@ export default async function EntryPage({ params }: { params: Params }) {
     >
       <article>
         <p className="text-[11px] leading-none tracking-[2px] text-[#888]">{formatNumber(entry.number)}</p>
-        <h2 className="mt-[12px] max-w-[620px] text-[32px] leading-[1.05] text-white">{entry.title}</h2>
+        {entry.title ? <h2 className="mt-[12px] max-w-[620px] text-[32px] leading-[1.05] text-white">{entry.title}</h2> : null}
         <div className="mt-[12px] flex flex-wrap items-baseline gap-x-[14px]">
           <EntryByline entry={entry} />
           {edited ? <span className="text-[14px] text-[#888]">edited</span> : null}

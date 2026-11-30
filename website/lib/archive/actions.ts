@@ -34,7 +34,6 @@ async function requireAuthor(next: string) {
 function read(form: FormData) {
   const title = String(form.get("title") ?? "").trim().replace(/\s+/g, " ");
   const body = String(form.get("body") ?? "").replace(/\r\n/g, "\n").trim();
-  if (!title) return { error: "Give the entry a title.", title, body };
   if (title.length > TITLE_MAX) return { error: `Keep the title under ${TITLE_MAX} characters.`, title, body };
   if (!body) return { error: "Write the entry before publishing.", title, body };
   if (body.length > BODY_MAX) return { error: "That entry is too long.", title, body };
