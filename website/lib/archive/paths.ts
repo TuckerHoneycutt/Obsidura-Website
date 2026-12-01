@@ -16,3 +16,13 @@ export function archivePath(base: string, path = "/"): string {
   if (path === "/") return base || "/";
   return `${base}${path}`;
 }
+
+/**
+ * The marketing site's homepage, as seen from the archive: "/" when the archive sits under /archive, otherwise
+ * the main host (obsidura.com, or localhost with the same port when testing on archive.localhost).
+ */
+export async function siteHome(base: string): Promise<string> {
+  if (base) return "/";
+  const host = (await headers()).get("host") ?? "";
+  return host.startsWith("archive.localhost") ? `http://${host.slice("archive.".length)}/` : "https://obsidura.com/";
+}

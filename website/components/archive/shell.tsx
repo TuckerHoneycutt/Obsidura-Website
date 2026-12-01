@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { Subscribe } from "@/components/archive/subscribe";
 import { AUTHORS, type Author } from "@/lib/archive/authors";
 import { roman } from "@/lib/archive/format";
-import { archivePath } from "@/lib/archive/paths";
+import { archivePath, siteHome } from "@/lib/archive/paths";
 import { logOutAction } from "@/lib/auth/actions";
 import { cn } from "@/lib/utils";
 
@@ -63,12 +63,17 @@ function ArchiveNav({ base, active, owner }: { base: string; active: ArchiveSect
   );
 }
 
-/** Obsidura, the year in numerals, and Sign out for a signed-in author. */
-function Colophon({ owner }: { owner: boolean }) {
+/** Obsidura (the way back to the main site), the year in numerals, and Sign out for a signed-in author. */
+function Colophon({ owner, home }: { owner: boolean; home: string }) {
   const quiet = cn(hoverLine, "cursor-pointer text-[#888] hover:text-white");
   return (
     <div className="text-[12px] leading-[2] text-[#888]">
-      <p>Obsidura © {roman(new Date().getFullYear())}</p>
+      <p>
+        <a href={home} className={quiet}>
+          Obsidura
+        </a>{" "}
+        © {roman(new Date().getFullYear())}
+      </p>
       {/* Authors sign in on obsidura.com (the login is shared), so there's only a way out here. */}
       {owner ? (
         <form action={logOutAction} className="mt-[10px]">
@@ -85,7 +90,7 @@ function Colophon({ owner }: { owner: boolean }) {
  * Every archive page but the index: the sidebar (name, navigation, subscription, colophon) and the column of
  * writing beside it, under a row of section labels.
  */
-export function ArchiveShell({
+export async function ArchiveShell({
   base,
   active,
   owner,
@@ -100,6 +105,7 @@ export function ArchiveShell({
   aside?: ReactNode;
   children: ReactNode;
 }) {
+  const home = await siteHome(base);
   return (
     <div className="mx-auto grid w-full max-w-[1060px] grid-cols-1 p-[30px] min-[680px]:grid-cols-[145px_minmax(0,1fr)] min-[680px]:gap-x-[38px]">
       <aside className="min-[680px]:sticky min-[680px]:top-[30px] min-[680px]:flex min-[680px]:h-[calc(100svh-60px)] min-[680px]:flex-col">
@@ -111,7 +117,7 @@ export function ArchiveShell({
         <div className="mt-auto hidden pt-12 min-[680px]:block">
           <Subscribe id="subscribe-side" />
           <div className="mt-[26px]">
-            <Colophon owner={owner} />
+            <Colophon owner={owner} home={home} />
           </div>
         </div>
       </aside>
@@ -129,7 +135,7 @@ export function ArchiveShell({
       <div className="mt-[70px] border-t border-[#292929] pt-[30px] min-[680px]:hidden">
         <Subscribe id="subscribe-foot" />
         <div className="mt-[26px]">
-          <Colophon owner={owner} />
+          <Colophon owner={owner} home={home} />
         </div>
       </div>
     </div>
