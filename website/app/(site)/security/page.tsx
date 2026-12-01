@@ -17,12 +17,12 @@ export const metadata: Metadata = {
 // internals stay off the public site.
 const PRINCIPLES: { heading: string; body: string }[] = [
   {
-    heading: "Your tools never hold a credential",
-    body: "Code running on the platform is never handed a secret. The platform holds the credentials, makes each call on the tool's behalf, and hands back only the data - so there is no token to leak and no way for code to widen its own access.",
+    heading: "Your applications never hold a credential",
+    body: "Code running on the platform is never handed a secret. The platform holds the credentials, makes each call on the application's behalf, and hands back only the data - so there is no token to leak and no way for code to widen its own access.",
   },
   {
     heading: "Access follows the person",
-    body: "What a tool or agent may reach is scoped to the role of whoever it is working for, and the check happens on every call rather than once at the start. Two people can use the same tool and each only ever touches what they are allowed to touch.",
+    body: "What an application or agent may reach is scoped to the role of whoever it is working for, and the check happens on every call rather than once at the start. Two people can use the same application and each only ever touches what they are allowed to touch.",
   },
   {
     heading: "Model output is untrusted input",
@@ -37,9 +37,24 @@ const PRINCIPLES: { heading: string; body: string }[] = [
     body: "Any step can require a person's approval before it proceeds. The work waits - durably, through restarts - until someone decides, and the decision is part of the record.",
   },
   {
+    heading: "Maintenance is part of the platform",
+    body: "Software does not stay secure by itself. Applications are kept patched and up to date with the services they depend on, so nothing falls behind after launch - in the cloud, on-premises, or air-gapped, under the same security model.",
+  },
+  {
     heading: "Every run is recorded",
     body: "What ran, for whom, what it touched, and what it produced is written down as it happens. The audit trail is not a side report that can drift from what happened - it is what happened.",
   },
+];
+
+// This site itself, as built: each line is something the code does (lib/auth, next.config.ts, the upload and
+// billing routes). Keep it that way when the site changes.
+const WEBSITE: string[] = [
+  "Every page is served over HTTPS, and browsers are told to use nothing else.",
+  "Passwords are stored only as one-way hashes, never in readable form.",
+  "Sign-in sessions are long random tokens. We keep only a hash of each, the cookie that carries it can't be read by scripts on the page, and you can sign out of every session at once from your account.",
+  "Repeated sign-in attempts are slowed down, and sign-up, password reset, and the contact form check for automated abuse.",
+  "Payments go through Stripe. Card details never reach our servers.",
+  "A strict content security policy limits what any page may load or run, and files uploaded to the Archive are served so they can't run as a page.",
 ];
 
 export default function SecurityPage() {
@@ -85,6 +100,18 @@ export default function SecurityPage() {
                 ))}
               </ol>
             </TracingBeam>
+
+            <h2 className="font-display mt-16 text-[1.75rem] font-medium tracking-tight">
+              This website
+            </h2>
+            <ul className="mt-5 space-y-3">
+              {WEBSITE.map((line) => (
+                <li key={line} className="body-copy flex gap-3">
+                  <span aria-hidden className="text-ink-faint">&mdash;</span>
+                  <span>{line}</span>
+                </li>
+              ))}
+            </ul>
 
             <p className="body-copy mt-14 border-t border-rule pt-6 text-ink-mute">
               Found a vulnerability in this site or our platform? Email{" "}

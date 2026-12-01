@@ -18,7 +18,7 @@ const cormorant = Cormorant_Garamond({
 });
 
 const DESCRIPTION =
-  "Obsidura is a cloud for small software: purpose-built tools for your team's unique use cases. Pantheon, our infrastructure engine, gives agents everything they need to build, deploy, and run software across your organization.";
+  "Obsidura unifies the entire software lifecycle, enabling businesses to create, deploy, customize, secure, and maintain applications across cloud, on-premises, and air-gapped environments.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://obsidura.com"),
@@ -60,7 +60,7 @@ const JSON_LD = {
       operatingSystem: "Web, Linux",
       url: "https://obsidura.com",
       description:
-        "Pantheon is the engine behind Obsidura's cloud for small software: it runs purpose-built tools in a secure, governed environment, with access scoped to each person's role and every run recorded.",
+        "Pantheon is Obsidura's agent-native infrastructure: it runs applications in a secure, governed environment, with access scoped to each person's role and every run recorded.",
       publisher: { "@id": "https://obsidura.com/#organization" },
     },
   ],

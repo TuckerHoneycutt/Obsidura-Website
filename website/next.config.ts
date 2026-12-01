@@ -85,26 +85,22 @@ const nextConfig: NextConfig = {
     // archive.obsidura.com/about would be sent to /contact like the site's old about page.
     const notArchive = [{ type: "host" as const, value: "archive\\..*" }];
     return [
-      // /platform was split into the chapter pages; workflows is the part
-      // that carried most of it.
+      // Retired chapter pages (/platform, /reports, the worked examples under /solutions). The chapters they
+      // used to forward to (/workflows, /automations) are gone too, so they land on the homepage, which now
+      // carries that story. Temporary, in case a chapter comes back.
       {
         source: "/platform",
-        destination: "/workflows",
-        permanent: true,
+        destination: "/",
+        permanent: false,
       },
-      // The reports chapter was rebroadened into the works chapter: reports
-      // are one of the jobs Pantheon runs, not the product.
       {
         source: "/reports",
-        destination: "/automations",
-        permanent: true,
+        destination: "/",
+        permanent: false,
       },
-      // The worked-example pages were removed; anything still pointing at
-      // them - including the older per-vertical aliases - lands on the
-      // chapter that carries the examples now.
       {
         source: "/solutions/:path*",
-        destination: "/automations",
+        destination: "/",
         permanent: false,
       },
       // The homepage sketches were shared for review; sketch C became the

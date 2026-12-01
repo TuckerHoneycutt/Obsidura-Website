@@ -10,7 +10,7 @@ import { PointerHighlight } from "@/components/ui/pointer-highlight";
 export const metadata: Metadata = {
   title: "FAQ - Obsidura",
   description:
-    "Common questions about Obsidura: what small software is, what Pantheon does, what it can run, how access is controlled, and how to get started.",
+    "Common questions about Obsidura: what a unified software lifecycle means, what Pantheon does, what it can run, how access is controlled, and how to get started.",
   alternates: {
     canonical: "/faq",
   },
@@ -23,23 +23,27 @@ export const metadata: Metadata = {
 const QUESTIONS = [
   {
     q: "What is Obsidura?",
-    a: "Obsidura is a cloud for small software: the purpose-built tools companies and teams build for their own unique use cases. Pantheon, our infrastructure engine, gives agents everything they need to build, deploy, and run that software across your organization - securely, and with every run recorded.",
+    a: "Obsidura unifies the entire software lifecycle: businesses create, deploy, customize, secure, and maintain their applications in one place, across cloud, on-premises, and air-gapped environments. Pantheon, our agent-native infrastructure, gives every application a common backend with enforced permissions, automated maintenance, and a record of everything that happens.",
   },
   {
-    q: "What is small software?",
-    a: "Purpose-built tools that will only ever have one or a handful of users: a tracker for the numbers your team actually watches, a workflow tool shaped to how you actually work, a prototype you want colleagues to try today. Agents have made this kind of software easy to build. Deploying, securing, and sharing it is the part that has stayed hard - and the part we solve.",
+    q: "What does a unified lifecycle mean?",
+    a: "Building, deploying, securing, and maintaining software are usually separate jobs on separate tools, and most of the cost comes after the software is written. Obsidura puts them on one foundation. The same backend connects your applications, data, and AI models, so every application starts with permissions, security, and auditability built in instead of each team rebuilding them.",
   },
   {
     q: "What is Pantheon?",
-    a: "Pantheon is the engine underneath Obsidura. It runs your tools in a secure, governed environment: access is scoped to each person's role, work can pause for a human decision where you say it must, and everything that happens is recorded. We keep its internals off the marketing site on purpose - book a demo if you want the deep dive.",
+    a: "Pantheon is the engine underneath Obsidura. It runs your applications in a secure, governed environment: access is scoped to each person's role, work can pause for a human decision where you say it must, and everything that happens is recorded. We keep its internals off the marketing site on purpose - book a demo if you want the deep dive.",
   },
   {
     q: "What kinds of work can it run?",
-    a: "Anything software and data can touch. A month-end performance pack, a nightly reconciliation, a bespoke tracker, a team workflow carried end to end, or a question asked in plain English and answered from your data - on a schedule, at the press of a button, or when another system calls in.",
+    a: "Anything software and data can touch. A month-end performance pack, a nightly reconciliation, an application shaped to how your team works, or a question asked in plain English and answered from your data - on a schedule, at the press of a button, or when another system calls in.",
+  },
+  {
+    q: "Who maintains the software once it is running?",
+    a: "We do. Applications on Obsidura are kept patched, secure, backed up, and able to talk to the services they depend on, so nothing quietly falls behind after launch.",
   },
   {
     q: "How is access controlled?",
-    a: "Access follows the person. What a tool or agent may reach is scoped to the role of whoever it is working for, checked every time rather than once at the start, and recorded. Two people can use the same tool and each only ever touches what they are allowed to touch.",
+    a: "Access follows the person. What an application or agent may reach is scoped to the role of whoever it is working for, checked every time rather than once at the start, and recorded. Two people can use the same application and each only ever touches what they are allowed to touch.",
   },
   {
     q: "Is every action logged?",
@@ -47,11 +51,11 @@ const QUESTIONS = [
   },
   {
     q: "Where can it run?",
-    a: "In our managed cloud, in a private VPC inside your own cloud account, or on-premises. The security model is the same in all three.",
+    a: "In our managed cloud, in a private VPC inside your own cloud account, on-premises, or fully air-gapped. The security model is the same everywhere.",
   },
   {
     q: "How do we get started?",
-    a: "Book a demo through the contact page. We map one of your use cases on a 30-minute call and show you what it looks like running by the end of it.",
+    a: "Book a demo with the link at the top of any page, or email contact@obsidura.com. We map one of your use cases on a 30-minute call and show you what it looks like running by the end of it.",
   },
 ];
 
