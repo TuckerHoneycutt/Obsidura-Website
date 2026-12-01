@@ -35,7 +35,7 @@ function NavLink({ href, active, children }: { href: string; active: boolean; ch
   );
 }
 
-function ArchiveNav({ base, active, owner }: { base: string; active: ArchiveSection; owner: boolean }) {
+function ArchiveNav({ base, active, owner, home }: { base: string; active: ArchiveSection; owner: boolean; home: string }) {
   return (
     <nav aria-label="Archive" className="flex flex-wrap gap-x-[22px] gap-y-[14px] min-[680px]:flex-col min-[680px]:items-start">
       <NavLink href={archivePath(base)} active={active === "all"}>
@@ -59,21 +59,21 @@ function ArchiveNav({ base, active, owner }: { base: string; active: ArchiveSect
           New entry
         </NavLink>
       ) : null}
+      {/* The way out, to obsidura.com, a step below the archive's own pages. A plain link: it leaves the archive. */}
+      <span aria-hidden className="hidden min-[680px]:block min-[680px]:h-[18px]" />
+      <a href={home} className={cn("text-[17px] leading-tight text-[#999] hover:text-white", hoverLine)}>
+        Back to home
+      </a>
     </nav>
   );
 }
 
-/** Obsidura (the way back to the main site), the year in numerals, and Sign out for a signed-in author. */
-function Colophon({ owner, home }: { owner: boolean; home: string }) {
+/** Obsidura, the year in numerals, and Sign out for a signed-in author. */
+function Colophon({ owner }: { owner: boolean }) {
   const quiet = cn(hoverLine, "cursor-pointer text-[#888] hover:text-white");
   return (
     <div className="text-[12px] leading-[2] text-[#888]">
-      <p>
-        <a href={home} className={quiet}>
-          Obsidura
-        </a>{" "}
-        © {roman(new Date().getFullYear())}
-      </p>
+      <p>Obsidura © {roman(new Date().getFullYear())}</p>
       {/* Authors sign in on obsidura.com (the login is shared), so there's only a way out here. */}
       {owner ? (
         <form action={logOutAction} className="mt-[10px]">
@@ -111,13 +111,13 @@ export async function ArchiveShell({
       <aside className="min-[680px]:sticky min-[680px]:top-[30px] min-[680px]:flex min-[680px]:h-[calc(100svh-60px)] min-[680px]:flex-col">
         <Brand base={base} />
         <div className="mt-[34px] min-[680px]:mt-[58px]">
-          <ArchiveNav base={base} active={active} owner={owner} />
+          <ArchiveNav base={base} active={active} owner={owner} home={home} />
         </div>
         {/* Wide screens: subscription and colophon at the foot of the sidebar. Phones: after the writing. */}
         <div className="mt-auto hidden pt-12 min-[680px]:block">
           <Subscribe id="subscribe-side" />
           <div className="mt-[26px]">
-            <Colophon owner={owner} home={home} />
+            <Colophon owner={owner} />
           </div>
         </div>
       </aside>
@@ -135,7 +135,7 @@ export async function ArchiveShell({
       <div className="mt-[70px] border-t border-[#292929] pt-[30px] min-[680px]:hidden">
         <Subscribe id="subscribe-foot" />
         <div className="mt-[26px]">
-          <Colophon owner={owner} home={home} />
+          <Colophon owner={owner} />
         </div>
       </div>
     </div>
