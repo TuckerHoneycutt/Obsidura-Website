@@ -16,11 +16,14 @@ function hostOf(request: NextRequest): string {
   return (request.headers.get("host") ?? "").split(":")[0].toLowerCase();
 }
 
-/** Passes the archive's URL prefix on to the pages ("" on the subdomain), replacing anything the visitor sent. */
+/**
+ * Passes the archive's URL prefix on to the pages, replacing anything the visitor sent. On the subdomain it's sent
+ * as "root", not "": an empty header value doesn't survive to the pages in production.
+ */
 function withBase(request: NextRequest, base: "" | "/archive" | null): Headers {
   const headers = new Headers(request.headers);
   if (base === null) headers.delete("x-archive-base");
-  else headers.set("x-archive-base", base);
+  else headers.set("x-archive-base", base || "root");
   return headers;
 }
 

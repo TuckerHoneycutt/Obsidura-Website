@@ -105,7 +105,7 @@ export async function ArchiveShell({
   aside?: ReactNode;
   children: ReactNode;
 }) {
-  const home = await siteHome(base);
+  const home = await siteHome();
   return (
     <div className="mx-auto grid w-full max-w-[1060px] grid-cols-1 p-[30px] min-[680px]:grid-cols-[145px_minmax(0,1fr)] min-[680px]:gap-x-[38px]">
       <aside className="min-[680px]:sticky min-[680px]:top-[30px] min-[680px]:flex min-[680px]:h-[calc(100svh-60px)] min-[680px]:flex-col">
